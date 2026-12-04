@@ -157,6 +157,40 @@ sched:{min:13,lvl:'int',mod:2,steps:[
 {k:'conceito',s:()=>({e:[{...node(0,{lb:'controlplane',c:'violet'}),w:9.6,d:6.4},...nodes().slice(1),PP('s0',0,1.5,1.4,'v2','etcd',{ic:'db',b:['/etc/kubernetes/manifests']}),PP('s1',0,8.1,1.4,'v2','api',{ic:'api'}),PP('s2',0,1.5,5,'v2','sched',{ic:'cal'}),PP('k',0,8.1,5,'other','kubelet',{ic:'srv'}),pod('m',2,1,'new','api',{b:['nodeName: node-3']})],f:[['k','s0',1,'hc'],['k','s1',1,'hc'],['k','s2',1,'hc']]})},
 {k:'resumo',s:()=>({e:[...nodes({1:{lb:'node-2 · disktype=ssd'},2:{lb:'node-3 · taint gpu',c:'yellow'}}),SC.s(),pod('p',0,1),pod('db',1,1,'ok','db',{ic:'db'}),pod('ml',2,1,'v2','ml')]})}
 ]},
+alloc:{min:12,lvl:'int',mod:2,steps:(()=>{
+/* One wide node split into strips along its width, like a stacked bar laid on the floor:
+   system-reserved | kube-reserved | eviction | allocatable. Widths exaggerate the small reserves so they stay visible. */
+const NPOS=[[0,0],[7.6,-7.6],[15.2,-15.2]],W=22,ZY=.6,ZD=5.2,ZZ=12,ZT=7,TOP=ZZ+ZT;
+const ND=(o={})=>({id:'an',t:'slab',x:0,y:0,w:W,d:6.4,th:12,c:o.c||'paper',lb:o.lb||'node-1 · 4 CPU · 16 GiB',lr:1,st:o.st||''});
+const Z=(id,x,w,c,lb,st)=>({id,t:'slab',x,y:ZY,w,d:ZD,z:ZZ,th:ZT,c,lb:lb||'',st:st||''});
+const ZS=(st,lb)=>Z('zs',.6,3,'grey',lb,st),ZK=(st,lb)=>Z('zk',3.8,3,'violet',lb,st),ZE=(st,lb)=>Z('ze',7,2,'red',lb,st),ZA=st=>Z('za',9.2,12.2,'green','allocatable',st);
+const OS=(b,z=TOP)=>blk('os',2.1,3.2,'paper','OS',{z,s:2.4,h:28,ic:'srv',b:b?[b]:null});
+const KL=(b,z=TOP)=>blk('kl',5.3,3.2,'paper','kubelet',{z,s:2.4,h:28,ic:'loop',b:b?[b]:null});
+const EV=b=>blk('ev',8,3.2,'paper','',{z:TOP,s:1.4,h:20,ic:'gauge',b:b?[b,'bad']:null});
+const PX=[11,14,17,20];
+const PD=(i,o={})=>blk('p'+i,PX[i],3.2,o.c||'blue',o.lb||'api',{z:TOP,s:1.6,h:27,ic:o.ic||'pod',st:o.st,b:o.b?[o.b,o.t||'']:null,m:o.m});
+const SCH=()=>blk('sch',14,-6,'violet','scheduler',{s:2.1,h:32,ic:'cal'});
+const API=()=>blk('apis',6,-6,'violet','API server',{s:2.1,h:32,ic:'api'});
+const ALL=(o={})=>[ND(o.n),ZS(),ZK(),ZE(o.ze),ZA(),OS(o.os),KL(o.kl),EV(o.ev)];
+return[
+{k:'contexto',cmd:'kubectl get node node-1 -o jsonpath="{.status.capacity}"',s:()=>({e:[ND(),API(),blk('kl',5.3,3.2,'paper','kubelet',{z:12,s:2.4,h:28,ic:'loop'})],f:[['kl','apis',2]]})},
+{k:'conceito',s:()=>({e:[ND(),ZS('new','system-reserved'),OS(),blk('kl',5.3,3.2,'paper','kubelet',{z:12,s:2.4,h:28,ic:'loop'})]})},
+{k:'conceito',s:()=>({e:[ND(),ZS(),ZK('new','kube-reserved'),OS(),KL()]})},
+{k:'conceito',s:()=>({e:[ND(),ZS(),ZK(),ZE('new','eviction-hard · 100Mi'),OS(),KL(),EV()]})},
+{k:'conceito',cmd:'kubectl describe node node-1 | grep -A6 Allocatable',s:()=>({e:[...ALL(),Object.assign(ZA(),{st:'new'})]})},
+{k:'conceito',cmd:'kubectl describe node node-1 | grep -A8 "Allocated resources"',s:()=>({e:[...ALL(),SCH(),PD(0,{b:'cpu 1',st:'',c:'green'}),PD(1,{b:'cpu 1'}),PD(2,{b:'cpu 1'})],l:[['sch','p0','d'],['sch','p1','d'],['sch','p2','d']]})},
+{k:'problema',cmd:'kubectl describe pod api-4 | grep -A3 Events',s:()=>({e:[...ALL(),SCH(),PD(0,{m:22}),PD(1,{m:31}),PD(2,{m:18}),blk('p3',21,-6,'blue','api',{s:1.6,h:27,ic:'pod',st:'pend',b:['Insufficient cpu','bad']})],f:[['sch','p3',2,'bad']]})},
+{k:'solucao',s:()=>({e:[...ALL(),SCH(),PD(0,{b:'cpu 600m',t:'ok'}),PD(1,{b:'cpu 600m',t:'ok'}),PD(2,{b:'cpu 600m',t:'ok'}),PD(3,{c:'green',b:'cpu 600m',t:'ok'})],l:[['sch','p3','d']]})},
+{k:'problema',s:()=>({e:[...ALL(),PD(0),PD(1),PD(2,{c:'grey',lb:'batch',ic:'box',st:'dead',b:'Evicted',t:'bad'}),PD(3,{m:96})]})},
+{k:'conceito',s:()=>({e:[node(0,{lb:'GKE · 7.5Gi'}),node(1,{lb:'EKS · 8Gi'}),node(2,{lb:'AKS · 8Gi'}),
+ ...[0,1,2].flatMap(i=>[{id:'r'+i,t:'slab',x:NPOS[i][0]+.5,y:NPOS[i][1]+.5,w:[1.8,1.45,2][i],d:4.2,z:12,th:6,c:'grey',lb:''},{id:'a'+i,t:'slab',x:NPOS[i][0]+.5+[1.8,1.45,2][i]+.2,y:NPOS[i][1]+.5,w:7.6-[1.8,1.45,2][i]-.2,d:4.2,z:12,th:6,c:'green',lb:''}]),
+ blk('g0',NPOS[0][0]+6,NPOS[0][1]+2.6,'paper','pods',{z:18,s:1.5,h:22,ic:'pod',b:['~76%','ok']}),blk('g1',NPOS[1][0]+5.6,NPOS[1][1]+2.6,'paper','pods',{z:18,s:1.5,h:22,ic:'pod',b:['~81%','ok']}),blk('g2',NPOS[2][0]+6.2,NPOS[2][1]+2.6,'paper','pods',{z:18,s:1.5,h:22,ic:'pod',b:['~74%','ok']})]})},
+{k:'tradeoff',s:()=>({e:[{id:'sm',t:'slab',x:0,y:0,w:7.4,d:5.2,th:12,c:'paper',lb:'2 CPU · 4 GiB'},{id:'smr',t:'slab',x:.5,y:.5,w:1.8,d:4.2,z:12,th:6,c:'grey',lb:''},{id:'sma',t:'slab',x:2.5,y:.5,w:4.4,d:4.2,z:12,th:6,c:'green',lb:''},
+ blk('smp',5,2.6,'paper','pods',{z:18,s:1.5,h:22,ic:'pod',b:['~73%']}),
+ {id:'bg',t:'slab',x:9.6,y:-9.6,w:17,d:5.2,th:12,c:'paper',lb:'16 CPU · 64 GiB',lr:1},{id:'bgr',t:'slab',x:10.1,y:-9.1,w:1.4,d:4.2,z:12,th:6,c:'grey',lb:''},{id:'bga',t:'slab',x:11.7,y:-9.1,w:14.4,d:4.2,z:12,th:6,c:'green',lb:''},
+ blk('bgp',19,-7,'paper','pods',{z:18,s:1.5,h:22,ic:'pod',b:['~91%','ok']})]})},
+{k:'resumo',s:()=>({e:[...ALL(),SCH(),PD(0),PD(1),PD(2),PD(3)]})}
+];})()},
 trouble:{min:14,lvl:'int',mod:3,steps:[
 {k:'contexto',cmd:'kubectl get pods -A | grep -v Running',s:()=>({e:[kub('get · describe · logs'),...cp(['api']),...nodes(),pod('ok0',0,1),pod('pe',1,1,'pend','api',{b:['Pending','bad']}),pod('cr',2,1,'dead','api',{b:['CrashLoopBackOff','bad']}),pod('ip',0,3,'pend','web',{b:['ImagePullBackOff','bad']})],f:[['kc','api',2]]})},
 {k:'problema',cmd:'kubectl describe pod web',s:()=>({e:[...nodes(),blk('reg',...at(16.9,-14),'yellow','registry',{s:2.1,h:30,ic:'box',b:['nginx:1.2O ?','bad']}),pod('ok0',0,1),pod('ip',0,3,'pend','web',{b:['ImagePullBackOff','bad']}),pod('ok1',1,1),pod('ok2',2,1)],f:[['reg','ip',2,'bad']]})},
@@ -418,4 +452,4 @@ return[
 ]})()}
 
 };};
-window.LESSON_ORDER=['intro','cluster','images','pods','workloads','config','storage','service','network','netpol','escala','sched','rollout','probes','nodefail','helm','observ','kubeadm','trouble','extend','rbac','tudo','hardening','sistema','isolamento','supply','runtime'];
+window.LESSON_ORDER=['intro','cluster','images','pods','workloads','config','storage','service','network','netpol','escala','sched','alloc','rollout','probes','nodefail','helm','observ','kubeadm','trouble','extend','rbac','tudo','hardening','sistema','isolamento','supply','runtime'];

@@ -140,7 +140,7 @@ test('todas as lições, PT e EN: caixa “Na prova” só onde há dicas e as 3
   for (const lang of ['pt', 'en']) {
     const errors = await open(page, 'intro-1', lang);
     const lessons = await page.evaluate(() => L.map(l => ({ id: l.id, tips: { cka: !!l.exam, ckad: !!l.examD, cks: !!l.examS } })));
-    expect(lessons).toHaveLength(27);
+    expect(lessons).toHaveLength(28);
     for (const { id, tips } of lessons) {
       await page.evaluate(h => { location.hash = h; }, `${id}-1`);
       await expect(page.locator('#title')).not.toBeEmpty();

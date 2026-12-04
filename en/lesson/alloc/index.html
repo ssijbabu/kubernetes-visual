@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Node allocatable: how much room pods really get — Kubernetes Visual</title>
+<meta name="description" content="A node never gives its whole CPU and memory to pods. See what is held back, what is left (allocatable) and how the scheduler fits pods into it by their requests. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/alloc/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/alloc/">
+<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/alloc/">
+<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Node allocatable: how much room pods really get">
+<meta property="og:description" content="A node never gives its whole CPU and memory to pods. See what is held back, what is left (allocatable) and how the scheduler fits pods into it by their requests.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/alloc/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Node allocatable: how much room pods really get">
+<meta name="twitter:description" content="A node never gives its whole CPU and memory to pods. See what is held back, what is left (allocatable) and how the scheduler fits pods into it by their requests.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Node allocatable: how much room pods really get","description":"A node never gives its whole CPU and memory to pods. See what is held back, what is left (allocatable) and how the scheduler fits pods into it by their requests.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/alloc/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Operations · <a href="../../../licao/alloc/" hreflang="pt-BR">Versão em português</a></p>
+<h1>Node allocatable: how much room pods really get</h1>
+<p class="lede">A node never gives its whole CPU and memory to pods. See what is held back, what is left (allocatable) and how the scheduler fits pods into it by their requests.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>12 steps</span></p>
+<a class="cta" href="../../../?lang=en#alloc-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>You will learn</h2>
+<ul><li>Tell capacity apart from allocatable</li><li>Know the three reserves: system, kube and eviction</li><li>Read Allocatable and Allocated resources in kubectl describe node</li><li>Explain why a pod is Pending with Insufficient cpu</li><li>Compare node sizes and managed-cluster reserves</li></ul>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>A node with 4 CPU and 16 GiB</h3>
+<p>The kubelet on every node tells the API server how big its machine is. That number is the node’s capacity: here, 4 CPU and 16 GiB of memory.</p>
+<p>It is tempting to think pods can use all of it. They can’t. Part of the machine is busy keeping the machine itself, and Kubernetes, alive.</p>
+<p class="nt key"><b>Key idea:</b> Capacity is the size of the machine. Allocatable is the part pods may book. The scheduler only ever looks at allocatable.</p>
+<pre><code>kubectl get node node-1 -o jsonpath=&quot;{.status.capacity}&quot;</code></pre></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Slice 1: the operating system (system-reserved)</h3>
+<p>The operating system needs room too: systemd, sshd, the network stack, log daemons. If pods took everything, the machine would start to choke.</p>
+<p>The kubelet setting systemReserved holds back CPU and memory for them. Here we reserve 100m CPU and 1 GiB.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Concept</span>Slice 2: Kubernetes’ own agents (kube-reserved)</h3>
+<p>The kubelet and the container runtime (containerd) also run on the node, outside any pod. They need guaranteed room, or the node stops answering the control plane.</p>
+<p>The setting kubeReserved holds back their share: another 100m CPU and 1 GiB here.</p>
+<p class="nt warn"><b>Watch out:</b> Without reserves, a busy pod can starve the kubelet. The node turns NotReady and every pod on it is affected, not just the noisy one.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>Slice 3: the safety margin (eviction threshold)</h3>
+<p>The last slice is a buffer. When free memory on the node drops below it, the kubelet starts evicting pods to protect the machine.</p>
+<p>The default on Linux is evictionHard memory.available&lt;100Mi. That 100Mi is also taken off what pods can book.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Concept</span>What’s left: allocatable</h3>
+<p>Take capacity, subtract the three slices, and you get allocatable: the space pods can actually book. kubectl describe node shows both numbers.</p>
+<p class="nt key"><b>Key idea:</b> Kubernetes doesn’t reserve anything by default except the eviction threshold. On kubeadm clusters you set the reserves yourself; managed clusters set them for you.</p>
+<table><thead><tr><th></th><th>CPU</th><th>Memory</th></tr></thead><tbody><tr><td>Capacity</td><td>4</td><td>16Gi</td></tr><tr><td>− system-reserved</td><td>100m</td><td>1Gi</td></tr><tr><td>− kube-reserved</td><td>100m</td><td>1Gi</td></tr><tr><td>− eviction threshold</td><td>—</td><td>100Mi</td></tr><tr><td>= Allocatable</td><td>3800m</td><td>≈13.9Gi</td></tr></tbody></table>
+<pre><code>kubectl describe node node-1 | grep -A6 Allocatable</code></pre></section>
+<section class="st"><h3><span>Step 6 · Concept</span>The scheduler books requests, not usage</h3>
+<p>Each pod declares a request: how much CPU and memory it needs booked. The scheduler adds up the requests already on the node and places a new pod only if its request still fits in allocatable.</p>
+<p>Three pods asking for 1 CPU each have booked 3 of the 3.8 CPU, no matter how much they really use.</p>
+<p class="nt key"><b>Key idea:</b> The “Allocated resources” section of kubectl describe node shows the sum of requests as a percentage of allocatable. That is the number the scheduler cares about.</p>
+<pre><code>kubectl describe node node-1 | grep -A8 &quot;Allocated resources&quot;</code></pre></section>
+<section class="st"><h3><span>Step 7 · Problem</span>Pending, even though the node looks idle</h3>
+<p>A fourth pod also asks for 1 CPU. 3 + 1 = 4 CPU, more than the 3.8 allocatable. The scheduler refuses, and the pod stays Pending with the event “0/1 nodes are available: 1 Insufficient cpu”.</p>
+<p>The meters show the pods really use about a quarter of their CPU. It doesn’t matter: booked space counts, not used space.</p>
+<p class="nt warn"><b>Watch out:</b> A pod that requests more than any node’s allocatable stays Pending forever. Adding nodes of the same size won’t help.</p>
+<pre><code>kubectl describe pod api-4 | grep -A3 Events</code></pre></section>
+<section class="st"><h3><span>Step 8 · Solution</span>Fix: request what you really use</h3>
+<p>Measure with kubectl top pod, then set requests close to real usage plus a margin. With 600m each, four pods book 2.4 CPU and all of them fit.</p>
+<p>Oversized requests waste nodes; undersized ones pack pods so tight they fight for CPU. Requests should follow measurements, not guesses.</p>
+<p class="nt good"><b>Good to know:</b> kubectl set resources deployment api --requests=cpu=600m changes the request without editing YAML.</p></section>
+<section class="st"><h3><span>Step 9 · Problem</span>Crossing the line: the kubelet evicts</h3>
+<p>A batch pod has no requests at all (BestEffort). The scheduler counted it as zero, but it grows until free memory on the node falls under 100Mi.</p>
+<p>The kubelet notices the eviction threshold and evicts pods to win memory back, starting with those using more than they requested. BestEffort goes first.</p>
+<p class="nt warn"><b>Watch out:</b> Eviction is the kubelet protecting the node. It is not the same as OOMKilled, which is the kernel killing a container that went over its own memory limit.</p></section>
+<section class="st"><h3><span>Step 10 · Concept</span>Managed clusters do the maths for you</h3>
+<p>GKE, EKS and AKS set the reserves from the machine size. Each uses its own formula, so the same 8 GiB node gives pods a different amount on each.</p>
+
+<table><thead><tr><th></th><th>Memory reserved</th><th>CPU reserved</th></tr></thead><tbody><tr><td>GKE</td><td>25% of the first 4Gi, 20% of the next 4, 10% of the next 8, 6% up to 128Gi, 2% above</td><td>6% of the 1st core, 1% of the 2nd, 0.5% of the next 2, 0.25% above 4</td></tr><tr><td>EKS</td><td>255Mi + 11Mi × max pods</td><td>Same tiers as GKE</td></tr><tr><td>AKS</td><td>Lower of 20MB × max pods + 50MB, or 25% of memory</td><td>From 60m (1 core) to 740m (64 cores)</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 11 · Trade-off</span>Trade-off: small or large nodes?</h3>
+<p>The reserves don’t grow as fast as the machine. On a 4 GiB node, about 1.1 GiB is held back (~73% left for pods). On a 64 GiB node, about 5.6 GiB (~91% left).</p>
+<p>But large nodes have a cost: when one fails, many more pods go down with it, and autoscaling adds capacity in bigger, pricier steps.</p>
+<p class="nt good"><b>Good to know:</b> Many small nodes: smaller blast radius, more overhead. Few large nodes: less overhead, bigger blast radius. Pick for your workload.</p></section>
+<section class="st"><h3><span>Step 12 · Summary</span>Summary: where your pods actually fit</h3>
+<p>Capacity minus system-reserved, kube-reserved and the eviction threshold is allocatable. The scheduler fits pods into allocatable by their requests; the kubelet evicts when free memory crosses the threshold.</p>
+
+<table><thead><tr><th>Question</th><th>Where to look</th></tr></thead><tbody><tr><td>How big is the node?</td><td>Capacity</td></tr><tr><td>How much can pods book?</td><td>Allocatable</td></tr><tr><td>How much is already booked?</td><td>Allocated resources</td></tr><tr><td>How much is really used?</td><td>kubectl top node</td></tr></tbody></table></section>
+<a class="cta" href="../../../?lang=en#alloc-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/sched/" rel="prev">Previous lesson: Scheduling: resources, affinity and taints</a><a href="../../../en/lesson/rollout/" rel="next">Next lesson: Updating without downtime</a></nav>
+</main>
+</body>
+</html>
