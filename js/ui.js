@@ -72,7 +72,7 @@ const go=(li,si)=>{PEND=[li,si];location.hash=window._lastLesson=`${L[li].id}-${
 const CT=()=>window.CERTTXT[LANG];let VIEW='learn';
 let CHK=new Set();try{CHK=new Set(JSON.parse(localStorage.getItem('k8s-chk')||'[]'))}catch(e){}
 const lidx=id=>L.findIndex(l=>l.id===id);
-function certView(k){const C=window.CERTS[k],T=CT(),X=T[k],cols=['#cfe1f6','#fcd4ad','#d1e9c2','#e2d6f4','#fde3a7','#f6c9cf'];
+function certView(k){const C=window.CERTS[k],T=CT(),X=T[k],cols=['#5b8def','#f08c4a','#3fae6a','#8b6fe0','#e0b23c','#e0607e'];
  const all=C.weights.flatMap(([d])=>C.comp[d].map(c=>k+':'+d+':'+c[0])),done=all.filter(x=>CHK.has(x)).length;
  const cov=C.weights.reduce((a,[d,w])=>{const cs=C.comp[d];return a+w*cs.reduce((s,c)=>s+(c[2]==='full'?1:c[2]==='partial'?.5:0),0)/cs.length},0);
  const plans=[...C.weights].sort((p,q)=>q[1]-p[1]).map(([d,w])=>X.dom[d]+' · '+w+'%');
