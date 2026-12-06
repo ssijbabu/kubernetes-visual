@@ -1,4 +1,4 @@
-/* Scene structure: language-neutral. Text lives in pt.js / en.js, keyed by lesson id and step index. */
+/* Scene structure: language-neutral. Text lives in i18n/en.js, keyed by lesson id and step index. */
 window.buildScenes=function(H){
 const{node,nodes,pod,blk,cp,users,kub,SV,ING,at,tl}=H;
 const PP=(id,i,lx,ly,...r)=>{const p=pod(id,i,0,...r);p.x+=lx-1.4;p.y+=ly-1.3;return p};
@@ -37,6 +37,96 @@ ana:b=>blk('ana',...at(-9,-20),'orange','ana',{s:1.9,h:30,ic:'user',b:b?[b,b==='
 ci:b=>blk('ci',...at(-9,-2),'orange','ci-bot',{s:1.9,h:30,ic:'term',b:b?[b]:null}),
 gates:()=>[blk('g1',...at(-1,-24),'paper',tl('authn'),{s:1.8,h:28,ic:'user',b:[tl('who')]}),blk('g2',...at(5.5,-21),'paper','RBAC',{s:1.8,h:28,ic:'lock',b:[tl('may')]}),blk('g3',...at(12,-18),'paper','admission',{s:1.8,h:28,ic:'shield',b:[tl('rules')]})]};
 return {
+ocgolden:{min:13,lvl:'int',mod:6,steps:(()=>{
+/* Golden paths: platform templates (left slab) → developer's Component (middle) → rendered Kubernetes objects (right). */
+const SL=(o={})=>[node(0,{id:'tpl',lb:'platform templates',c:'violet',st:o.t}),node(1,{id:'prj',lb:'project: shop',st:o.p}),node(2,{id:'k8s',lb:o.k||'data plane · objects',st:o.d})];
+const T={ct:(st,b)=>pod('ct',0,0,st||'v2','web-service',{ic:'log',b:b===0?null:b?[b]:['ComponentType']}),
+ tr:(st,b)=>pod('tr',0,2,st||'v2','autoscale',{ic:'gauge',b:b===0?null:b?[b]:['Trait']}),
+ wf:(st,b)=>pod('wfl',0,4,st||'v2','docker-build',{ic:'loop',b:b===0?null:b?[b]:['Workflow']}),
+ rt:(st,b)=>pod('rt',0,3,st||'v2','postgres',{ic:'db',b:b===0?null:b?[b]:['ResourceType']}),
+ pt:(st,b)=>pod('pt',0,5,st||'v2','team-project',{ic:'shield',b:b===0?null:b?[b]:['ProjectType']})};
+const CMP=(st,b,t)=>pod('cmp',1,0,st||'ok','orders',{ic:'web',b:b?[b,t||'']:['Component']});
+const RES=st=>pod('res',1,5,st||'ok','orders-db',{ic:'db',b:['Resource']});
+const OBJ=(id,k,lb,ic,st)=>pod(id,2,k,st||'new',lb,{ic});
+const DEP=()=>[OBJ('o1',0,'Deployment','box'),OBJ('o2',1,'Service','svc'),OBJ('o3',2,'HTTPRoute','globe')];
+const DEV=b=>blk('dev',...at(-9,-14),'orange','developer',{s:2,h:28,ic:'user',b:b?[b[0],b[1]||'']:null});
+const PE=b=>blk('pe',...at(-9,-2),'violet','platform team',{s:2,h:28,ic:'user',b:b?[b]:null});
+return[
+{k:'contexto',s:()=>({e:[...SL(),DEV(['ship orders']),PE(['rules, once'])]})},
+{k:'conceito',s:()=>({e:[...SL(),T.ct('new'),CMP('new'),...DEP(),PE()],l:[['cmp','ct','d']],f:[['pe','ct',1],['cmp','o1',1],['cmp','o2',1],['cmp','o3',1]]})},
+{k:'conceito',s:()=>({e:[...SL(),T.ct(),T.tr('new'),CMP(),...DEP().map(o=>({...o,c:'blue'})),OBJ('o4',4,'HPA','gauge')],l:[['cmp','ct','d'],['cmp','tr','d']],f:[['tr','o4',1]]})},
+{k:'conceito',s:()=>({e:[...SL(),T.ct(),T.wf('new'),CMP(),blk('git',...at(-9,-20),'paper','git repo',{s:2,h:28,ic:'log'})],l:[['cmp','ct','d'],['cmp','wfl','d']],f:[['git','wfl',1,'heavy']]})},
+{k:'conceito',s:()=>({e:[...SL(),T.ct(),T.rt('new'),CMP(),RES('new'),OBJ('o5',3,'database','db'),OBJ('o6',5,'Secret','lock')],l:[['res','rt','d'],['cmp','res']],f:[['res','o5',1],['o5','o6',1]]})},
+{k:'conceito',s:()=>({e:[...SL({k:'namespace per environment'}),T.ct(),T.pt('new'),CMP(),OBJ('o7',0,'Namespace','box'),OBJ('o8',2,'deny-all','shield'),OBJ('o9',4,'Quota','gauge')],f:[['pt','o7',1],['pt','o8',1],['pt','o9',1]]})},
+{k:'conceito',cmd:'kubectl get environments,deploymentpipelines',s:()=>({e:[node(0,{id:'e0',lb:'development',c:'green'}),node(1,{id:'e1',lb:'staging',c:'yellow'}),node(2,{id:'e2',lb:'production',c:'red'}),pod('d0',0,1,'ok','orders',{ic:'web'}),pod('d1',1,1,'ok','orders',{ic:'web'}),pod('d2',2,1,'ok','orders',{ic:'web'}),PE(['DeploymentPipeline'])],f:[['d0','d1',1],['d1','d2',1]]})},
+{k:'solucao',cmd:'kubectl apply -f orders-component.yaml',s:()=>({e:[...SL(),T.ct(),T.tr(),T.wf(),CMP('new','web-service · 2 params','ok'),...DEP(),DEV(['component.yaml'])],l:[['cmp','ct','d']],f:[['dev','cmp',1],['cmp','o1',1],['cmp','o3',1]]})},
+{k:'tradeoff',s:()=>({e:[...SL(),T.ct('v2',['schema: replicas ≤ 10']),CMP('dead','replicas: 50','bad'),DEV(['replicas: 50','bad'])],f:[['dev','cmp',1,'bad']]})},
+{k:'resumo',s:()=>({e:[...SL(),T.ct(0,0),T.tr(0,0),T.wf(0,0),T.rt(0,0),T.pt(0,0),CMP(),RES(),...DEP(),PE(),DEV()],l:[['cmp','ct','d']],f:[['dev','cmp',1],['pe','tr',1],['cmp','o1',1]]})}
+];})()},
+ocrelease:{min:12,lvl:'int',mod:6,steps:(()=>{
+/* Build once, promote the same release from development to staging to production. Slabs = environments. */
+const EN=(o={})=>[node(0,{id:'e0',lb:'development',st:o[0]}),node(1,{id:'e1',lb:'staging',st:o[1]}),node(2,{id:'e2',lb:'production',st:o[2]})];
+const BD=(i,r,st,t)=>pod('b'+i,i,0,st||'v2','binding',{ic:'link',b:[r,t||'']});
+const AP=(i,st,n=1)=>[0,1,2].slice(0,n).map(k=>pod('a'+i+k,i,3+k,st||'ok','orders',{ic:'web'}));
+const GIT=b=>blk('git',...at(-9,-20),'paper','git repo',{s:2,h:28,ic:'log',b:b?[b]:null});
+const WFP=b=>blk('wfp',...at(-9,-2),'orange','workflow plane',{s:2.1,h:30,ic:'loop',b:b?[b]:null});
+const REG=b=>blk('reg',...at(-16,-11),'paper','registry',{s:2,h:28,ic:'box',b:b?[b]:null});
+const REL=(r,st)=>blk('rel',...at(3,-12),st||'violet','ComponentRelease',{s:2.1,h:30,ic:'log',b:[r]});
+const BASE=(o={})=>[...EN(o.n),BD(0,o.r0||'r2',o.s0,o.t0),BD(1,o.r1||'r2',o.s1,o.t1),BD(2,o.r2||'r2',o.s2,o.t2),...AP(0,o.a0,1),...AP(1,o.a1,2),...AP(2,o.a2,3)];
+return[
+{k:'contexto',s:()=>({e:[...BASE(),GIT('main · a1b2c3')]})},
+{k:'conceito',cmd:'kubectl get workflowruns',s:()=>({e:[...BASE(),GIT('a1b2c3'),WFP('WorkflowRun'),REG('orders:a1b2c3')],f:[['git','wfp',1,'heavy'],['wfp','reg',1,'heavy']]})},
+{k:'conceito',s:()=>({e:[...BASE(),REG('orders:a1b2c3'),blk('wl',...at(-9,-2),'yellow','Workload',{s:2.1,h:30,ic:'log',b:['image · :8080']})],l:[['reg','wl','d']]})},
+{k:'conceito',s:()=>({e:[...BASE(),blk('wl',...at(-9,-2),'yellow','Workload',{s:2.1,h:30,ic:'log',b:['image · :8080']}),REL('r3 · frozen','green')],f:[['wl','rel',1]]})},
+{k:'solucao',cmd:'kubectl get releasebindings',s:()=>({e:[...BASE({r0:'r3',s0:'new',t0:'ok',a0:'new'}),REL('r3')],f:[['rel','b0',1]]})},
+{k:'solucao',s:()=>({e:[...BASE({r0:'r3',r1:'r3',s1:'new',t1:'ok',a1:'new'}),REL('r3')],f:[['rel','b1',1]]})},
+{k:'problema',s:()=>({e:[...BASE({r0:'r3',r1:'r3',t1:'bad',a1:'dead',t2:'ok'}),REL('r3')],f:[]})},
+{k:'solucao',s:()=>({e:[...BASE({r0:'r3',r1:'r2',s1:'new',t1:'ok'}),REL('r2','paper')],f:[['rel','b1',1]]})},
+{k:'tradeoff',s:()=>({e:[...BASE({r0:'r4',s0:'new',a0:'new'}),REL('r4','green')],f:[['rel','b2',1,'bad']]})},
+{k:'resumo',s:()=>({e:[...BASE({r0:'r4',r1:'r4',r2:'r4',t2:'ok'}),REL('r4'),GIT(),WFP()],f:[['git','wfp',1,'heavy'],['rel','b2',1]]})}
+];})()},
+ocnet:{min:12,lvl:'int',mod:6,steps:(()=>{
+/* Projects become cells: a namespace with network policies; traffic in and out goes through gateways. */
+const PJ=(o={})=>[node(0,{id:'pshop',lb:'cell: shop',c:o.c0,st:o.s0}),node(1,{id:'ppay',lb:'cell: payments',c:o.c1}),node(2,{id:'pana',lb:o.l2||'cell: analytics',c:o.c2})];
+const SH=(o={})=>[pod('web',0,0,'web','web',{ic:'web',b:o.web?[o.web,o.webt||'']:null}),pod('api',0,2,'ok','api',{b:o.api?[o.api,o.apit||'']:null}),pod('db',0,4,'ok','db',{ic:'db'})];
+const PY=(o={})=>[pod('pay',1,0,'ok','pay-api',{b:o.pay?[o.pay,o.payt||'']:null}),pod('pdb',1,4,'ok','pay-db',{ic:'db'})];
+const AN=()=>[pod('rep',2,0,'other','reports',{ic:'gauge'})];
+const GW=(id,lb,pos,b)=>blk(id,...pos,'yellow',lb,{s:2,h:28,ic:'globe',b:b?[b]:null});
+return[
+{k:'contexto',s:()=>({e:[...PJ({l2:'cell: analytics'}),...SH(),...PY(),...AN()]})},
+{k:'conceito',cmd:'kubectl get ns -l openchoreo.dev/project',s:()=>({e:[...PJ({s0:'new'}),...SH(),...PY(),...AN()]})},
+{k:'conceito',s:()=>({e:[...PJ(),...SH(),...PY(),...AN()],f:[['web','api',1],['api','db',1]]})},
+{k:'problema',s:()=>({e:[...PJ(),...SH(),...PY(),...AN(),blk('np',...at(30,-3),'violet','NetworkPolicy',{s:2.1,h:30,ic:'shield',b:['default deny']})],f:[['rep','pdb',1,'bad']]})},
+{k:'conceito',s:()=>({e:[...PJ(),...SH({web:'http :8080 · external',webt:'ok'}),...PY(),...AN(),users(6),GW('north','northbound',[-11.5,-2.5],'internet → cell')],f:[['u','north',2],['north','web',2]]})},
+{k:'solucao',s:()=>({e:[...PJ(),...SH({api:'depends on pay-api',apit:'ok'}),...PY({pay:'endpoint',payt:'ok'}),...AN(),GW('west','westbound',[2,-5.5],'cell → cell')],f:[['api','west',1],['west','pay',1]]})},
+{k:'conceito',s:()=>({e:[...PJ(),...SH({api:'PAY_API_URL=…',apit:'ok'}),...PY(),...AN()],f:[['api','pay',1]]})},
+{k:'conceito',s:()=>({e:[...PJ(),...SH({api:'secretKeyRef',apit:'ok'}),...PY(),...AN(),blk('eso',...at(-9,-14),'violet','External Secrets',{s:2.1,h:30,ic:'lock',b:['OpenBao']}),blk('cpr',...at(-9,-2),'paper','control plane',{s:2,h:28,ic:'api',b:['{name, key} only']})],f:[['eso','api',1]],l:[['cpr','eso','d']]})},
+{k:'tradeoff',s:()=>({e:[...PJ(),...SH({api:'undeclared call',apit:'bad'}),...PY(),...AN()],f:[['api','pay',1,'bad']]})},
+{k:'resumo',s:()=>({e:[...PJ(),...SH(),...PY(),...AN(),users(6),GW('north','northbound',[-11.5,-2.5]),GW('west','westbound',[2,-5.5])],f:[['u','north',2],['north','web',2],['web','api',1],['api','west',1],['west','pay',1]]})}
+];})()},
+ocplanes:{min:12,lvl:'int',mod:6,steps:(()=>{
+/* OpenChoreo: an internal developer platform on Kubernetes, split into planes. */
+const PL=(o={})=>[node(0,{id:'cpn',lb:'control plane',c:'violet',st:o.cp}),node(1,{id:'wfn',lb:o.one?'workflow plane · same cluster':'workflow plane',st:o.wf}),node(2,{id:'dpn',lb:o.dpl||'data plane',st:o.dp})];
+const CPX=(o={})=>[pod('oapi',0,0,'v2','API',{ic:'api',b:o.api?[o.api,o.apit||'']:null}),pod('octl',0,2,'v2','controllers',{ic:'loop'}),pod('ocrd',0,4,'v2','CRDs',{ic:'log'})];
+const WF=(o={})=>[pod('argo',1,3,'cont','Argo',{ic:'loop',b:o.argo?[o.argo,o.argot||'']:null}),pod('bld',1,5,o.bld||'other','build',{ic:'box'})];
+const DP=(o={})=>[pod('gw',2,2,'web','gateway',{ic:'globe'}),pod('agt',2,0,'other','agent',{ic:'link',b:o.agt?[o.agt,o.agtt||'']:null}),pod('w1',2,3,o.app||'ok','web',{ic:'web'}),pod('w2',2,5,o.app||'ok','api')];
+const DEV=b=>blk('dev',...at(-9,-14),'orange','developer',{s:2,h:28,ic:'user',b:b?[b]:null});
+const PE=b=>blk('pe',...at(-9,-2),'violet','platform team',{s:2,h:28,ic:'user',b:b?[b]:null});
+const OBS=b=>blk('obs',...at(30,-12),'yellow','observability',{s:2.2,h:32,ic:'gauge',b:b?[b]:null});
+const PORT=b=>blk('portal',...at(3,-12),'paper','portal · occ',{s:2.1,h:30,ic:'web',b:b?[b]:null});
+const YML=(id,x,y,lb,b)=>blk(id,...at(x,y),'yellow',lb,{s:1.7,h:24,ic:'log',b:b?[b,'bad']:null});
+return[
+{k:'contexto',s:()=>({e:[...nodes(),pod('k1',1,0,'ok','web',{ic:'web'}),pod('k2',2,0,'ok','api'),DEV('waiting…'),YML('y1',-1,-24,'Deployment'),YML('y2',5.5,-21,'Ingress'),YML('y3',12,-18,'NetworkPolicy','?')],f:[['dev','y1',1],['dev','y2',1],['dev','y3',1,'bad']]})},
+{k:'conceito',s:()=>({e:[...PL(),...CPX(),...WF(),...DP(),DEV('Component'),PORT()],f:[['dev','portal',1],['portal','oapi',2]]})},
+{k:'conceito',cmd:'kubectl get crds | grep openchoreo.dev',s:()=>({e:[...PL({cp:'new'}),...CPX({api:'openchoreo.dev',apit:'ok'}),...WF(),...DP()],l:[['octl','argo'],['octl','agt']]})},
+{k:'conceito',s:()=>({e:[...PL(),...CPX(),...WF(),...DP({agt:'dials out','agtt':'ok'}),users(6)],f:[['agt','oapi',1],['u','gw',2],['gw','w1',2]]})},
+{k:'conceito',s:()=>({e:[...PL(),...CPX(),...WF({argo:'build',bld:'new'}),...DP(),blk('reg',...at(-9,-20),'paper','registry',{s:2,h:28,ic:'box'})],f:[['oapi','argo',1],['bld','reg',1,'heavy']]})},
+{k:'conceito',s:()=>({e:[...PL(),...CPX(),...WF(),...DP(),OBS('logs · metrics · traces')],f:[['w1','obs',1],['w2','obs',1]]})},
+{k:'conceito',cmd:'kubectl get clusterdataplanes',s:()=>({e:[node(0,{id:'cpn',lb:'control plane',c:'violet'}),node(1,{id:'dpd',lb:'data plane · dev'}),node(2,{id:'dpp',lb:'data plane · prod',st:'new'}),...CPX(),pod('ag1',1,3,'other','agent',{ic:'link'}),pod('d1',1,5,'ok','web',{ic:'web'}),pod('ag2',2,0,'other','agent',{ic:'link'}),pod('p1',2,3,'new','web',{ic:'web'}),pod('p2',2,5,'new','api')],f:[['ag1','oapi',1],['ag2','oapi',1]]})},
+{k:'conceito',s:()=>({e:[...PL(),...CPX(),...WF(),...DP(),DEV(),PORT('Backstage'),blk('cli',...at(-9,-2),'orange','occ CLI',{s:1.9,h:28,ic:'term'}),blk('mcp',...at(-1,-24),'paper','MCP · AI agents',{s:1.9,h:28,ic:'link'})],f:[['dev','portal',1],['portal','oapi',1],['cli','oapi',1],['mcp','oapi',1]]})},
+{k:'solucao',cmd:'curl -fsSL https://raw.githubusercontent.com/openchoreo/openchoreo/release-v1.3/install/k3d/k3d-install.sh | bash -s -- --version v1.3.4 --with-build --with-observability',s:()=>({e:[...PL({one:1}),...CPX(),...WF(),...DP(),PORT('openchoreo.localhost:8080')],l:[['portal','oapi']]})},
+{k:'resumo',s:()=>({e:[...PL(),...CPX(),...WF(),...DP(),DEV(),PE(),PORT(),OBS()],f:[['dev','portal',1],['portal','oapi',1],['oapi','argo',1],['agt','oapi',1],['w1','obs',1]]})}
+];})()},
 intro:{min:9,lvl:'beg',mod:0,steps:[
 {k:'contexto',s:()=>({e:[{...node(1,{id:'v0',lb:tl('server')}),w:10.5,d:7},users(4,...at(2,-7)),pod('a0',1,1,'plain',tl('store'),{ic:'srv'})],f:[['u','a0',2]]})},
 {k:'problema',s:()=>({e:[{...node(1,{id:'v0',lb:tl('server')}),w:10.5,d:7},users(4,...at(2,-7)),PP('a0',1,2.2,1.6,'plain',tl('store'),{ic:'srv',b:[tl('version'),'bad']}),PP('a1',1,8.3,5.3,'plain','db',{ic:'db'})],f:[['u','a0',2],['a0','a1',2,'bad']]})},
@@ -231,6 +321,35 @@ kubeadm:{min:15,lvl:'int',mod:3,steps:[
 {k:'conceito',cmd:'kubeadm certs check-expiration',s:()=>({e:[...KA.n(),...KA.cp(true),blk('pki',...at(-9,-14),'yellow','/etc/kubernetes/pki',{s:2.1,h:28,ic:'lock',b:[tl('oneYear')]})],l:[['pki','ka']]})},
 {k:'resumo',s:()=>({e:[...KA.n({1:'new',2:'new'}),...KA.cp(true),pod('kl1',1,1,'ok','kubelet',{ic:'srv'}),pod('kl2',2,1,'ok','kubelet',{ic:'srv'})]})}
 ]},
+upgrade:{min:15,lvl:'int',mod:3,steps:(()=>{
+/* Cluster upgrade v1.36 → v1.37 with kubeadm: control plane first, then workers, one minor at a time. */
+const CPV=(v,o={})=>[pod('ke',0,0,o.st||'v2','etcd',{ic:'db'}),pod('ka',0,2,o.st||'v2','apiserver',{ic:'api',b:v?[v,o.t||'']:null}),pod('ks',0,3,o.st||'v2','sched',{ic:'cal'}),pod('kc2',0,5,o.st||'v2','ctrl-mgr',{ic:'loop'})];
+const KLV=(i,v,st,t)=>pod('kl'+i,i,1,st||'other','kubelet',{ic:'srv',b:v?[v,t||'']:null});
+const AP=(id,i,k,st,b)=>pod(id,i,k,st||'ok','api',{b});
+const PK=(b,t)=>blk('pk',...at(15,-15),'paper','kubeadm',{s:2.2,h:30,ic:'term',b:b?[b,t||'']:null});
+const SNAP=b=>blk('snap',...at(-9,-14),'yellow','snapshot.db',{s:2,h:26,ic:'db',b:b?[b]:null});
+const APPS=()=>[AP('a1',1,3),AP('a2',2,3)];
+return[
+{k:'contexto',s:()=>({e:[...KA.n(),...CPV('v1.36'),KLV(1,'v1.36'),KLV(2,'v1.36'),...APPS(),blk('rel',...at(15,-15),'green','v1.37.0',{s:2.2,h:30,ic:'box',b:['released','ok']})]})},
+{k:'conceito',s:()=>({e:[...KA.n(),...CPV('v1.37','ok'),KLV(1,'v1.36','ok'),KLV(2,'v1.34','ok'),...APPS(),kub('v1.36 – v1.38')],f:[['kc','ka',2]]})},
+{k:'problema',cmd:'kubeadm upgrade plan',s:()=>({e:[...KA.n(),...CPV('v1.36'),KLV(1,'v1.36'),KLV(2,'v1.36'),...APPS(),PK('1.36 → 1.38','bad')],f:[['pk','ka',2,'bad']]})},
+{k:'solucao',cmd:'ETCDCTL_API=3 etcdctl snapshot save /opt/pre-upgrade.db',s:()=>({e:[...KA.n(),...CPV('v1.36'),KLV(1,'v1.36'),KLV(2,'v1.36'),...APPS(),SNAP('pre-upgrade')],f:[['ke','snap',2,'heavy']]})},
+{k:'problema',s:()=>({e:[...KA.n({0:'v1.25'}),...CPV('v1.25'),KLV(1,'v1.25'),KLV(2,'v1.25'),...APPS(),blk('yml',...at(-9,-14),'yellow','pdb.yaml',{s:2,h:26,ic:'log',b:['policy/v1beta1','bad']})],f:[['yml','ka',2,'bad']]})},
+{k:'solucao',cmd:"apt-mark unhold kubeadm && apt-get update && apt-get install -y kubeadm='1.37.0-*' && apt-mark hold kubeadm",s:()=>({e:[...KA.n(),...CPV('v1.36'),KLV(1,'v1.36'),KLV(2,'v1.36'),...APPS(),PK('v1.37.0','ok')],l:[['pk','ka','d']]})},
+{k:'solucao',cmd:'kubeadm upgrade apply v1.37.0',s:()=>({e:[...KA.n({0:'v1.37'}),...CPV('v1.37',{st:'new',t:'ok'}),KLV(1,'v1.36'),KLV(2,'v1.36'),...APPS(),PK('upgrade apply')],f:[['pk','ka',2]]})},
+{k:'conceito',cmd:'kubeadm upgrade node',s:()=>({e:[node(0,{lb:'cp-1 · v1.37',c:'violet'}),node(1,{lb:'cp-2',c:'violet'}),node(2,{lb:'cp-3',c:'violet'}),
+ pod('ha0',0,1,'new','apiserver',{ic:'api',b:['v1.37','ok']}),pod('he0',0,3,'v2','etcd',{ic:'db'}),
+ pod('ha1',1,1,'pend','apiserver',{ic:'api',b:['upgrade node']}),pod('he1',1,3,'v2','etcd',{ic:'db'}),
+ pod('ha2',2,1,'v2','apiserver',{ic:'api',b:['v1.36']}),pod('he2',2,3,'v2','etcd',{ic:'db'}),
+ blk('lb',...at(15,-15),'orange','load balancer',{s:2.3,h:30,ic:'svc',b:[':6443']})],f:[['lb','ha0',1],['lb','ha2',1]]})},
+{k:'solucao',cmd:'kubectl drain worker-1 --ignore-daemonsets',s:()=>({e:[...KA.n({0:'v1.37',1:'drain'}),...CPV('v1.37'),KLV(1,'upgrade node','pend'),KLV(2,'v1.36'),AP('a1b',2,4,'new'),AP('a2',2,3)]})},
+{k:'problema',s:()=>({e:[...KA.n({0:'v1.37',1:'drain'}),...CPV('v1.37'),KLV(1,'v1.36'),KLV(2,'v1.36'),AP('a1',1,3,'ok',['PDB: minAvailable 2','bad']),AP('a2',2,3),kub('drain worker-1')],f:[['kc','a1',2,'bad']]})},
+{k:'conceito',s:()=>({e:[node(0,{lb:'node-1 · v1.36',c:'grey'}),node(1,{lb:'node-2 · v1.36'}),node(2,{lb:'node-3 · v1.37 · surge',st:'new'}),
+ pod('s0',0,1,'dead','api'),pod('s1',1,1,'ok','api'),pod('s2',2,1,'new','api'),pod('s3',2,3,'new','api'),
+ blk('mcp',...at(16.9,-16),'violet','control plane',{s:2.4,h:34,ic:'api',b:['v1.37','ok']})],l:[['mcp','s2','d'],['mcp','s3','d']]})},
+{k:'tradeoff',cmd:'etcdctl snapshot restore /opt/pre-upgrade.db --data-dir /var/lib/etcd-restore',s:()=>({e:[...KA.n({0:'v1.37'}),...CPV('v1.37'),KLV(1,'v1.37'),KLV(2,'v1.37'),...APPS(),SNAP('restore')],f:[['snap','ke',2,'heavy']]})},
+{k:'resumo',s:()=>({e:[...KA.n({0:'v1.37',1:'new',2:'new'}),...CPV('v1.37',{t:'ok'}),KLV(1,'v1.37','other','ok'),KLV(2,'v1.37','other','ok'),...APPS()]})}
+];})()},
 network:{min:14,lvl:'int',mod:1,steps:[
 {k:'contexto',s:()=>({e:[...nodes(),pod('w0',0,1,'web','web',{ic:'web',b:['10.244.0.5']}),pod('a1',1,1,'ok','api',{b:['10.244.1.8']}),pod('d2',2,1,'ok','db',{ic:'db',b:['10.244.2.3']})],f:[['w0','a1',2],['a1','d2',2]]})},
 {k:'conceito',s:()=>({e:[...nodes(),...[0,1,2].map(i=>pod('cni'+i,i,5,'v2','cni',{ic:'svc'})),pod('w0',0,1,'web','web',{ic:'web'}),pod('a1',1,1),pod('d2',2,1,'ok','db',{ic:'db'}),blk('cn',...at(16.9,-14),'violet','Calico · Cilium',{s:2.2,h:30,ic:'svc',b:['DaemonSet']})],l:[['cn','cni0','d'],['cn','cni1','d'],['cn','cni2','d']],f:[['w0','a1',1],['a1','d2',1]]})},
@@ -452,4 +571,4 @@ return[
 ]})()}
 
 };};
-window.LESSON_ORDER=['intro','cluster','images','pods','workloads','config','storage','service','network','netpol','escala','sched','alloc','rollout','probes','nodefail','helm','observ','kubeadm','trouble','extend','rbac','tudo','hardening','sistema','isolamento','supply','runtime'];
+window.LESSON_ORDER=['intro','cluster','images','pods','workloads','config','storage','service','network','netpol','escala','sched','alloc','rollout','probes','nodefail','helm','observ','kubeadm','upgrade','trouble','extend','rbac','tudo','hardening','sistema','isolamento','supply','runtime','ocplanes','ocgolden','ocrelease','ocnet'];

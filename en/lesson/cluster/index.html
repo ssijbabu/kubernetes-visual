@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/cluster/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/cluster/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/cluster/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Anatomy of a cluster">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Anatomy of a cluster">
 <meta name="twitter:description" content="Who decides where everything runs? A guided tour of the cluster’s front office and kitchen.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Fundamentals · <a href="../../../licao/cluster/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Fundamentals</p>
 <h1>Anatomy of a cluster</h1>
 <p class="lede">Who decides where everything runs? A guided tour of the cluster’s front office and kitchen.</p>
 <p class="chips"><span>10 min</span><span>Beginner</span><span>11 steps</span></p>
-<a class="cta" href="../../../?lang=en#cluster-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#cluster-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Know what a cluster and a node are</li><li>Tell the control plane apart from the nodes</li><li>Meet the API server, etcd, scheduler and controllers</li><li>Know what runs inside each node</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Concept</span>A cluster is a team of machines</h3>
 <p>A cluster is a group of computers working as if they were one. Each computer in the group is a node.</p>
@@ -100,7 +94,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>The front office decides, the kitchen executes, and every conversation goes through the counter.</p>
 <p class="nt good"><b>Good to know:</b> If you use managed Kubernetes you’ll rarely touch the control plane. But knowing who does what helps a lot when tracking down problems.</p>
 <table><thead><tr><th>Piece</th><th>Lives in</th><th>Does what</th></tr></thead><tbody><tr><td>API server</td><td>Control plane</td><td>Receives and checks every request</td></tr><tr><td>etcd</td><td>Control plane</td><td>Stores the cluster’s state</td></tr><tr><td>scheduler</td><td>Control plane</td><td>Picks a node for each pod</td></tr><tr><td>controllers</td><td>Control plane</td><td>Fix desired vs actual</td></tr><tr><td>kubelet</td><td>Every node</td><td>Starts and watches pods</td></tr><tr><td>runtime</td><td>Every node</td><td>Pulls images, runs containers</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#cluster-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#cluster-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/intro/" rel="prev">Previous lesson: Why Kubernetes?</a><a href="../../../en/lesson/images/" rel="next">Next lesson: Container images</a></nav>
 </main>
 </body>

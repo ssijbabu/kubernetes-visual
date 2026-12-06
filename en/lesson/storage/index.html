@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/storage/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/storage/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/storage/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Storage: volumes, PV, PVC and StorageClass">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Storage: volumes, PV, PVC and StorageClass">
 <meta name="twitter:description" content="Containers forget everything when they restart. How to keep data that survives pods, restarts and machine changes.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/storage/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Running apps</p>
 <h1>Storage: volumes, PV, PVC and StorageClass</h1>
 <p class="lede">Containers forget everything when they restart. How to keep data that survives pods, restarts and machine changes.</p>
 <p class="chips"><span>13 min</span><span>Intermediate</span><span>12 steps</span></p>
-<a class="cta" href="../../../?lang=en#storage-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#storage-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Understand why the container’s disk is temporary</li><li>Meet emptyDir and hostPath</li><li>Tell a PersistentVolume from a PersistentVolumeClaim</li><li>Know the access modes</li><li>Use a StorageClass to create disks automatically</li><li>Mind the reclaim policy</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Problem</span>The database lost everything</h3>
 <p>The database pod kept its data inside its own container. The pod died, a new one was born, and the database started empty.</p>
@@ -106,7 +100,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>The pod asks the PVC, the PVC binds to a PV, and the PV points to the real disk, created by hand or by a StorageClass.</p>
 
 <table><thead><tr><th>Piece</th><th>Who creates it</th><th>Scope</th></tr></thead><tbody><tr><td>PV</td><td>Admin or provisioner</td><td>Cluster</td></tr><tr><td>PVC</td><td>App team</td><td>Namespace</td></tr><tr><td>StorageClass</td><td>Admin</td><td>Cluster</td></tr><tr><td>emptyDir</td><td>With the pod</td><td>Pod</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#storage-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#storage-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/config/" rel="prev">Previous lesson: ConfigMaps, Secrets and SecurityContext</a><a href="../../../en/lesson/service/" rel="next">Next lesson: Service and Ingress</a></nav>
 </main>
 </body>

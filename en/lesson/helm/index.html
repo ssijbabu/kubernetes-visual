@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/helm/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/helm/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/helm/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Helm and Kustomize">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Helm and Kustomize">
 <meta name="twitter:description" content="Installing and reusing whole applications without copying YAML for every environment.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Operations · <a href="../../../licao/helm/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Operations</p>
 <h1>Helm and Kustomize</h1>
 <p class="lede">Installing and reusing whole applications without copying YAML for every environment.</p>
 <p class="chips"><span>13 min</span><span>Intermediate</span><span>10 steps</span></p>
-<a class="cta" href="../../../?lang=en#helm-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#helm-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Understand the problem with copying YAML</li><li>Install a chart with Helm</li><li>Customise with values</li><li>Upgrade and roll back with Helm</li><li>Build a base and overlays with Kustomize</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Problem</span>One YAML per environment</h3>
 <p>The store has dev, staging and production. The team keeps three copies of the manifests, changing replica counts, image and domain by hand.</p>
@@ -97,7 +91,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Use Helm to install third-party software and packages with many options. Use Kustomize to vary your own manifests per environment.</p>
 
 <table><thead><tr><th></th><th>Helm</th><th>Kustomize</th></tr></thead><tbody><tr><td>Approach</td><td>Templates + values</td><td>Base + patches</td></tr><tr><td>Install</td><td>helm install</td><td>kubectl apply -k</td></tr><tr><td>History</td><td>Revisions and rollback</td><td>Your Git’s</td></tr><tr><td>Built into kubectl</td><td>No</td><td>Yes</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#helm-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#helm-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/nodefail/" rel="prev">Previous lesson: When a node goes down</a><a href="../../../en/lesson/observ/" rel="next">Next lesson: Observability and debugging</a></nav>
 </main>
 </body>

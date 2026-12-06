@@ -26,11 +26,11 @@ test('terminal mostra aviso de simulação e roda comando digitado', async ({ pa
   await open(page, 'trouble-4');
   const term = page.locator('#term');
   await expect(term).toBeVisible();
-  await expect(term.locator('.tdisc')).toContainText('simulado');
+  await expect(term.locator('.tdisc')).toContainText('simulated');
   await term.locator('input').fill('cat deployment.yaml');
   await term.locator('input').press('Enter');
   await expect(term.locator('.tout')).toContainText('kind: Deployment');
-  await expect(term.locator('.tout')).toContainText('Somente leitura');
+  await expect(term.locator('.tout')).toContainText('Read-only');
 });
 
 test('lição sem terminal esconde o terminal', async ({ page }) => {

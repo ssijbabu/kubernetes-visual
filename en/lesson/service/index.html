@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/service/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/service/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Service and Ingress">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Service and Ingress">
 <meta name="twitter:description" content="Pods change address all the time. How does the website find the API, and how does the internet find the store?">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/service/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Running apps</p>
 <h1>Service and Ingress</h1>
 <p class="lede">Pods change address all the time. How does the website find the API, and how does the internet find the store?</p>
 <p class="chips"><span>11 min</span><span>Beginner</span><span>11 steps</span></p>
-<a class="cta" href="../../../?lang=en#service-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#service-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Understand why you don’t use a pod’s address</li><li>Use a Service as a fixed name</li><li>See the Service steer around sick pods</li><li>Open the app to the internet with an Ingress</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>The website talks to the API</h3>
 <p>When someone opens the store, the website pod (web) asks the API for the product list and prices. Right now there are 3 API pods spread across the nodes.</p>
@@ -99,7 +93,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>In practice: ClusterIP for internal conversations and Ingress for whatever comes from the internet.</p>
 
 <table><thead><tr><th>Type</th><th>Who can reach it</th><th>Typical use</th></tr></thead><tbody><tr><td>ClusterIP</td><td>Inside the cluster only</td><td>Internal API, database</td></tr><tr><td>NodePort</td><td>Fixed port on each node</td><td>Testing</td></tr><tr><td>LoadBalancer</td><td>Internet, via the cloud</td><td>One service, one IP</td></tr><tr><td>Ingress</td><td>Internet, by rules</td><td>HTTP websites and APIs</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#service-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#service-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/storage/" rel="prev">Previous lesson: Storage: volumes, PV, PVC and StorageClass</a><a href="../../../en/lesson/network/" rel="next">Next lesson: Cluster networking: CNI, Services and CoreDNS</a></nav>
 </main>
 </body>

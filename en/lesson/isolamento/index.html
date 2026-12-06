@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/isolamento/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/isolamento/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/isolamento/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Isolation and encryption: Secrets, sandboxes and mTLS">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Isolation and encryption: Secrets, sandboxes and mTLS">
 <meta name="twitter:description" content="Protecting data and separating the teams that share a cluster: Secrets encrypted in etcd, isolated teams, sandboxed containers and encrypted traffic between pods.">
@@ -43,23 +39,21 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Advanced security (CKS) · <a href="../../../licao/isolamento/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Advanced security</p>
 <h1>Isolation and encryption: Secrets, sandboxes and mTLS</h1>
 <p class="lede">Protecting data and separating the teams that share a cluster: Secrets encrypted in etcd, isolated teams, sandboxed containers and encrypted traffic between pods.</p>
 <p class="chips"><span>14 min</span><span>Advanced</span><span>11 steps</span></p>
-<a class="cta" href="../../../?lang=en#isolamento-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#isolamento-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>See why Secrets aren’t encrypted by default</li><li>Turn on encryption at rest</li><li>Restrict who can read Secrets</li><li>Isolate teams in a shared cluster</li><li>Run pods in a sandbox with RuntimeClass</li><li>Encrypt traffic between pods</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Two teams, one cluster</h3>
 <p>Teams A and B share the cluster, each in its own namespace. Both keep passwords in Secrets, which the API server writes to etcd.</p>
-<p>The CKS question is: who can read those passwords, and how much can one team affect the other?</p>
+<p>The questions are: who can read those passwords, and how much can one team affect the other?</p>
 </section>
 <section class="st"><h3><span>Step 2 · Problem</span>A Secret is base64, not encryption</h3>
 <p>By default, the API server writes Secrets to etcd unencrypted. Anyone with access to etcd, or to a backup of it, reads the password directly: etcdctl get /registry/secrets/loja/db-pass.</p>
 <p>The base64 in the YAML is just encoding: base64 -d gives back the original text.</p>
-<p class="nt warn"><b>Watch out:</b> In the exam, etcdctl needs the certificates: --cacert, --cert and --key. The paths are in the etcd manifest.</p>
+<p class="nt warn"><b>Watch out:</b> etcdctl needs the certificates: --cacert, --cert and --key. The paths are in the etcd manifest.</p>
 <pre><code>etcdctl get /registry/secrets/loja/db-pass</code></pre></section>
 <section class="st"><h3><span>Step 3 · Solution</span>Encryption at rest</h3>
 <p>Create an EncryptionConfiguration with the resources (secrets) and the providers in order. The first provider is used for writing: aescbc, aesgcm, secretbox or kms. identity (no encryption) goes last, only to read what already exists.</p>
@@ -101,7 +95,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Each risk has its own layer; combine the ones that make sense for your cluster.</p>
 
 <table><thead><tr><th>Risk</th><th>Protection</th></tr></thead><tbody><tr><td>Readable Secret in etcd</td><td>EncryptionConfiguration</td></tr><tr><td>Reading through the API</td><td>RBAC on secrets</td></tr><tr><td>One team affecting another</td><td>namespace + RBAC + NetworkPolicy + quota</td></tr><tr><td>Container escape</td><td>RuntimeClass (gVisor, Kata)</td></tr><tr><td>Plain-text traffic</td><td>mTLS (Istio, Cilium)</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#isolamento-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#isolamento-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/sistema/" rel="prev">Previous lesson: System hardening: host, ports, AppArmor and seccomp</a><a href="../../../en/lesson/supply/" rel="next">Next lesson: Supply chain: images, SBOM and signatures</a></nav>
 </main>
 </body>

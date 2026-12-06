@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rollout/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/rollout/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rollout/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Updating without downtime">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Updating without downtime">
 <meta name="twitter:description" content="Ship a new version while the store is busy, without a second offline, and roll back if it goes wrong.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Operations · <a href="../../../licao/rollout/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Operations</p>
 <h1>Updating without downtime</h1>
 <p class="lede">Ship a new version while the store is busy, without a second offline, and roll back if it goes wrong.</p>
 <p class="chips"><span>11 min</span><span>Intermediate</span><span>11 steps</span></p>
-<a class="cta" href="../../../?lang=en#rollout-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#rollout-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Understand why stopping everything to update is bad</li><li>Know how a rolling update works</li><li>Undo a bad version with a rollback</li><li>Tell readiness and liveness probes apart</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Version 2.0 is ready</h3>
 <p>The store runs 3 pods of version 1.0 of the API. The team has finished 2.0, with a new cart, and wants to ship it this afternoon while the store is busy.</p>
@@ -99,7 +93,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>The frozen container was restarted by the kubelet and rejoined the Service on its own.</p>
 <p class="nt good"><b>Good to know:</b> For even more careful releases there are strategies like canary (sending only 5% of customers to the new version) and blue-green (two full copies, instant switch).</p>
 <table><thead><tr><th>Feature</th><th>Question</th><th>What it does</th></tr></thead><tbody><tr><td>Rolling update</td><td>How to swap?</td><td>One pod at a time, no stop</td></tr><tr><td>Readiness</td><td>Can it serve?</td><td>Adds or removes from the Service</td></tr><tr><td>Liveness</td><td>Is it alive?</td><td>Restarts the container</td></tr><tr><td>Rollback</td><td>Did it go wrong?</td><td>Goes back to the last version</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#rollout-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#rollout-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/alloc/" rel="prev">Previous lesson: Node allocatable: how much room pods really get</a><a href="../../../en/lesson/probes/" rel="next">Next lesson: Health checks: readiness, liveness and startup</a></nav>
 </main>
 </body>

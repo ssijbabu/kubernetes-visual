@@ -2,7 +2,7 @@
 COMPOSE ?= docker compose
 DEV = $(COMPOSE) --profile dev run --rm dev
 
-.PHONY: up down build test test-unit test-i18n test-e2e pages manifests shell serve preview lighthouse clean
+.PHONY: up down build test test-unit test-e2e pages manifests shell serve preview lighthouse clean
 
 up:          ## Site em http://localhost:8082 (arquivos da pasta, sem cache)
 	$(COMPOSE) up site
@@ -13,14 +13,11 @@ down:        ## Para tudo
 build:       ## Constrói a imagem de desenvolvimento
 	$(COMPOSE) --profile dev build dev
 
-test: build  ## Todos os testes: unitários, paridade PT/EN e E2E
+test: build  ## Todos os testes: unitários e E2E
 	$(DEV) npm test
 
 test-unit: build
 	$(DEV) npm run test:unit
-
-test-i18n: build
-	$(DEV) npm run test:i18n
 
 test-e2e: build
 	$(DEV) npm run test:e2e

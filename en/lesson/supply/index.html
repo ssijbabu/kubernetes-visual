@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/supply/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/supply/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/supply/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Supply chain: images, SBOM and signatures">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Supply chain: images, SBOM and signatures">
 <meta name="twitter:description" content="From code to pod, every stage can be attacked. Minimal images, vulnerability scans, SBOM, static analysis, signatures and allowed registries only.">
@@ -43,18 +39,16 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Advanced security (CKS) · <a href="../../../licao/supply/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Advanced security</p>
 <h1>Supply chain: images, SBOM and signatures</h1>
 <p class="lede">From code to pod, every stage can be attacked. Minimal images, vulnerability scans, SBOM, static analysis, signatures and allowed registries only.</p>
 <p class="chips"><span>14 min</span><span>Advanced</span><span>10 steps</span></p>
-<a class="cta" href="../../../?lang=en#supply-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#supply-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>See the links in the supply chain</li><li>Build minimal images</li><li>Scan images with Trivy</li><li>Generate an SBOM</li><li>Analyse manifests with Kubesec and KubeLinter</li><li>Sign images and allow only trusted registries</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>From git to pod</h3>
 <p>Code goes to git, CI builds the image, the image goes to the registry and the cluster pulls it. An attacker can get in at any link: a malicious dependency, a compromised CI, an image swapped in the registry.</p>
-<p>Supply Chain Security is worth 20% of the CKS.</p>
+<p>Every image you deploy is code running in your cluster, so where it comes from matters as much as the code you write.</p>
 </section>
 <section class="st"><h3><span>Step 2 · Concept</span>Minimal base image</h3>
 <p>The less there is in the image, the fewer vulnerabilities and the fewer tools for an attacker. Use a multi-stage build: compile in a full image and copy only the result to a distroless or alpine base.</p>
@@ -88,7 +82,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <pre><code>cosign verify --key cosign.pub registry.loja.com/api:v3</code></pre></section>
 <section class="st"><h3><span>Step 8 · Solution</span>Only allowed registries</h3>
 <p>An admission controller rejects pods with images from elsewhere. With a ValidatingAdmissionPolicy (plus its binding), the CEL rule can be object.spec.containers.all(c, c.image.startsWith('registry.loja.com/')).</p>
-<p>Another option, common in the exam, is ImagePolicyWebhook: the kube-apiserver asks an external service before accepting each image, configured through --admission-control-config-file.</p>
+<p>Another option is ImagePolicyWebhook: the kube-apiserver asks an external service before accepting each image, configured through --admission-control-config-file.</p>
 <p class="nt warn"><b>Watch out:</b> In ImagePolicyWebhook, defaultAllow: false rejects everything when the external service doesn’t answer. Check what the task asks for.</p>
 <pre><code>kubectl run x --image=docker.io/evil/miner</code></pre></section>
 <section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: tag or digest</h3>
@@ -100,7 +94,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Control each stage: what goes into the image, what it contains, who signed it and where it comes from.</p>
 
 <table><thead><tr><th>Link</th><th>Control</th></tr></thead><tbody><tr><td>Base</td><td>distroless or alpine, unprivileged USER</td></tr><tr><td>Vulnerabilities</td><td>trivy image</td></tr><tr><td>Inventory</td><td>SBOM (CycloneDX, SPDX)</td></tr><tr><td>Manifests</td><td>kubesec, kube-linter</td></tr><tr><td>Integrity</td><td>cosign sign / verify</td></tr><tr><td>Origin</td><td>ValidatingAdmissionPolicy or ImagePolicyWebhook</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#supply-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#supply-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/isolamento/" rel="prev">Previous lesson: Isolation and encryption: Secrets, sandboxes and mTLS</a><a href="../../../en/lesson/runtime/" rel="next">Next lesson: Runtime security: Falco, threats and auditing</a></nav>
 </main>
 </body>

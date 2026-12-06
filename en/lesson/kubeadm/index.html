@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/kubeadm/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/kubeadm/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/kubeadm/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Installing and maintaining the cluster with kubeadm">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Installing and maintaining the cluster with kubeadm">
 <meta name="twitter:description" content="From zero to a working cluster: preparing the machines, kubeadm init and join, upgrades, etcd backup, high availability and certificates.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Cluster administration · <a href="../../../licao/kubeadm/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Cluster administration</p>
 <h1>Installing and maintaining the cluster with kubeadm</h1>
 <p class="lede">From zero to a working cluster: preparing the machines, kubeadm init and join, upgrades, etcd backup, high availability and certificates.</p>
 <p class="chips"><span>15 min</span><span>Intermediate</span><span>13 steps</span></p>
-<a class="cta" href="../../../?lang=en#kubeadm-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#kubeadm-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Prepare nodes for Kubernetes</li><li>Create the cluster with kubeadm init and join</li><li>Use kubeconfig and contexts</li><li>Upgrade the cluster one version at a time</li><li>Back up and restore etcd</li><li>Understand HA and certificates</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Preparing the machines</h3>
 <p>Before Kubernetes, each machine needs a container runtime (containerd), the kubeadm, kubelet and kubectl packages, and a few Linux tweaks.</p>
@@ -78,7 +72,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Step 6 · Concept</span>kubeconfig and contexts</h3>
 <p>The ~/.kube/config file has three lists: clusters (addresses), users (credentials) and contexts (which user on which cluster and namespace).</p>
 <p>kubectl config get-contexts lists them, use-context switches, and set-context --current --namespace=app changes the default namespace.</p>
-<p class="nt warn"><b>Watch out:</b> In the exam, each task starts with a use-context command. Skipping it is the most common mistake.</p>
+<p class="nt warn"><b>Watch out:</b> With several clusters, check the context before every change. Running a command against the wrong cluster is the most common mistake.</p>
 <pre><code>kubectl config use-context prod</code></pre></section>
 <section class="st"><h3><span>Step 7 · Concept</span>Upgrade: one minor version at a time</h3>
 <p>You can’t skip versions: from 1.35 you go to 1.36, then 1.37. Control plane first, then the workers.</p>
@@ -88,7 +82,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <section class="st"><h3><span>Step 8 · Solution</span>Upgrading workers, one at a time</h3>
 <p>For each worker: kubectl drain to move the pods out, upgrade the kubeadm package, run kubeadm upgrade node, upgrade kubelet and kubectl, systemctl daemon-reload and restart kubelet.</p>
 <p>Finally, kubectl uncordon puts the node back to work. On the control plane the same applies to its kubelet: drain, upgrade, restart, uncordon.</p>
-<p class="nt key"><b>Key idea:</b> The order that shows up in the exam: drain → kubeadm → kubeadm upgrade → kubelet/kubectl → restart → uncordon.</p>
+<p class="nt key"><b>Key idea:</b> The order to follow: drain → kubeadm → kubeadm upgrade → kubelet/kubectl → restart → uncordon.</p>
 <pre><code>kubeadm upgrade apply v1.36.0</code></pre></section>
 <section class="st"><h3><span>Step 9 · Solution</span>Backing up etcd</h3>
 <p>etcd holds the whole cluster. A snapshot saves everything to one file: etcdctl snapshot save /opt/backup.db.</p>
@@ -113,8 +107,8 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Prepare, init, CNI, join; then maintain: upgrade version by version, back up etcd and keep certificates current.</p>
 
 <table><thead><tr><th>Task</th><th>Command</th></tr></thead><tbody><tr><td>Create</td><td>kubeadm init</td></tr><tr><td>Add a node</td><td>kubeadm join</td></tr><tr><td>Upgrade</td><td>kubeadm upgrade plan/apply/node</td></tr><tr><td>Backup</td><td>etcdctl snapshot save</td></tr><tr><td>Restore</td><td>etcdctl snapshot restore</td></tr><tr><td>Certificates</td><td>kubeadm certs check-expiration</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#kubeadm-1">▶ Open the interactive lesson</a>
-<nav class="pn"><a href="../../../en/lesson/observ/" rel="prev">Previous lesson: Observability and debugging</a><a href="../../../en/lesson/trouble/" rel="next">Next lesson: Cluster troubleshooting</a></nav>
+<a class="cta" href="../../../#kubeadm-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/observ/" rel="prev">Previous lesson: Observability and debugging</a><a href="../../../en/lesson/upgrade/" rel="next">Next lesson: Cluster upgrade: from one version to the next</a></nav>
 </main>
 </body>
 </html>

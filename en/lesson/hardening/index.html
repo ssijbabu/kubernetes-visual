@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/hardening/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/hardening/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/hardening/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Cluster security: CIS, API, tokens, metadata and TLS">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cluster security: CIS, API, tokens, metadata and TLS">
 <meta name="twitter:description" content="Closing the doors a default install leaves open: CIS benchmark, API access, tokens, cloud metadata, TLS and binaries.">
@@ -43,23 +39,21 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Advanced security (CKS) · <a href="../../../licao/hardening/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Advanced security</p>
 <h1>Cluster security: CIS, API, tokens, metadata and TLS</h1>
 <p class="lede">Closing the doors a default install leaves open: CIS benchmark, API access, tokens, cloud metadata, TLS and binaries.</p>
 <p class="chips"><span>14 min</span><span>Advanced</span><span>11 steps</span></p>
-<a class="cta" href="../../../?lang=en#hardening-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#hardening-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>See the cluster’s attack surface</li><li>Run kube-bench and fix a failure</li><li>Edit the kube-apiserver without losing the cluster</li><li>Restrict access to the API and to tokens</li><li>Block the cloud metadata endpoint</li><li>Set up TLS on Ingress and verify binaries</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Where a cluster can be attacked</h3>
 <p>A freshly installed cluster has several entry points: the API server (6443), etcd (2379), the kubelet on each node (10250) and, in the cloud, the machine’s metadata service (169.254.169.254).</p>
-<p>This is exactly what the CKS tests: review each of these entry points and leave open only what is needed, always with authentication.</p>
+<p>The job is to review each of these entry points and leave open only what is needed, always with authentication.</p>
 <p class="nt key"><b>Key idea:</b> Kubernetes security comes in layers: control plane, nodes, network, images and what runs inside the containers.</p></section>
 <section class="st"><h3><span>Step 2 · Concept</span>kube-bench: the CIS Benchmark, automated</h3>
 <p>The CIS Kubernetes Benchmark is a list of recommendations for the control plane, etcd, the nodes and policies. kube-bench runs those checks and marks each item as PASS, FAIL, WARN or INFO.</p>
 <p>kube-bench run --targets master checks the control plane; --targets node checks the nodes. For each FAIL it shows the suggested fix (remediation).</p>
-<p class="nt warn"><b>Watch out:</b> Item numbers change between benchmark versions. In the exam, look up the item the task names and follow the fix kube-bench itself shows.</p>
+<p class="nt warn"><b>Watch out:</b> Item numbers change between benchmark versions. Look up the item by its title and follow the fix kube-bench itself shows.</p>
 <pre><code>kube-bench run --targets master</code></pre></section>
 <section class="st"><h3><span>Step 3 · Solution</span>Fixing a failed item</h3>
 <p>Almost every fix is a flag in a static pod manifest under /etc/kubernetes/manifests, or a field in the kubelet config (/var/lib/kubelet/config.yaml, followed by systemctl restart kubelet).</p>
@@ -104,7 +98,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Review the cluster with kube-bench and fix it layer by layer, always backing up what you edit.</p>
 
 <table><thead><tr><th>Layer</th><th>What to do</th></tr></thead><tbody><tr><td>Control plane</td><td>kube-bench and fixes in the manifests</td></tr><tr><td>API</td><td>Node,RBAC, NodeRestriction, nothing for anonymous</td></tr><tr><td>Tokens</td><td>automountServiceAccountToken: false</td></tr><tr><td>Metadata</td><td>egress with except 169.254.169.254/32</td></tr><tr><td>Ingress</td><td>tls Secret + spec.tls</td></tr><tr><td>Binaries</td><td>Check the published hash</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#hardening-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#hardening-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/tudo/" rel="prev">Previous lesson: Putting it all together</a><a href="../../../en/lesson/sistema/" rel="next">Next lesson: System hardening: host, ports, AppArmor and seccomp</a></nav>
 </main>
 </body>

@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/pods/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/pods/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/pods/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Pods and Deployments">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pods and Deployments">
 <meta name="twitter:description" content="The smallest piece of Kubernetes, why it’s disposable, and how the cluster keeps copies alive.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/pods/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Running apps</p>
 <h1>Pods and Deployments</h1>
 <p class="lede">The smallest piece of Kubernetes, why it’s disposable, and how the cluster keeps copies alive.</p>
 <p class="chips"><span>11 min</span><span>Beginner</span><span>12 steps</span></p>
-<a class="cta" href="../../../?lang=en#pods-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#pods-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Know what a pod is</li><li>Know when to put containers in the same pod</li><li>Understand why pods are disposable</li><li>Use a Deployment to keep copies alive</li><li>Watch the cluster recover from a lost machine</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Concept</span>The pod: Kubernetes’ smallest piece</h3>
 <p>Kubernetes doesn’t run bare containers. It wraps the container in a pod, which gets its own IP address and is the unit the cluster starts, moves and stops.</p>
@@ -105,7 +99,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Day to day you only write Deployments. ReplicaSets and pods are created from them.</p>
 <p class="nt good"><b>Good to know:</b> Databases and other apps that store data use a cousin of the Deployment, the StatefulSet, which gives each copy a fixed name and disk.</p>
 <table><thead><tr><th>Object</th><th>What it is</th><th>If it vanishes…</th></tr></thead><tbody><tr><td>Pod</td><td>Home for 1+ containers, with an IP</td><td>Doesn’t come back</td></tr><tr><td>ReplicaSet</td><td>Copy counter</td><td>The Deployment recreates it</td></tr><tr><td>Deployment</td><td>Order: image + quantity</td><td>Stays saved in etcd</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#pods-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#pods-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/images/" rel="prev">Previous lesson: Container images</a><a href="../../../en/lesson/workloads/" rel="next">Next lesson: Workloads: DaemonSet, StatefulSet, Job and more</a></nav>
 </main>
 </body>

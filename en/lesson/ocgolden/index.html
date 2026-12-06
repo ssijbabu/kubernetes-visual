@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden paths: templates the platform team writes — Kubernetes Visual</title>
+<meta name="description" content="The platform team writes the rules once, as templates. Developers pick a template and fill in a few values. Here are the pieces: ComponentType, Trait, Workflow, ResourceType, ProjectType, Environment and DeploymentPipeline. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocgolden/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Golden paths: templates the platform team writes">
+<meta property="og:description" content="The platform team writes the rules once, as templates. Developers pick a template and fill in a few values. Here are the pieces: ComponentType, Trait, Workflow, ResourceType, ProjectType, Environment and DeploymentPipeline.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocgolden/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Golden paths: templates the platform team writes">
+<meta name="twitter:description" content="The platform team writes the rules once, as templates. Developers pick a template and fill in a few values. Here are the pieces: ComponentType, Trait, Workflow, ResourceType, ProjectType, Environment and DeploymentPipeline.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Golden paths: templates the platform team writes","description":"The platform team writes the rules once, as templates. Developers pick a template and fill in a few values. Here are the pieces: ComponentType, Trait, Workflow, ResourceType, ProjectType, Environment and DeploymentPipeline.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/ocgolden/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT13M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Platform engineering</p>
+<h1>Golden paths: templates the platform team writes</h1>
+<p class="lede">The platform team writes the rules once, as templates. Developers pick a template and fill in a few values. Here are the pieces: ComponentType, Trait, Workflow, ResourceType, ProjectType, Environment and DeploymentPipeline.</p>
+<p class="chips"><span>13 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../#ocgolden-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Two jobs, two kinds of resources</h3>
+<p>In OpenChoreo, platform engineers and developers write different resources.</p>
+<p>Platform engineers write templates: what a “web service” is in this company, how images are built, what a new project gets. Developers write small resources that pick a template and fill in a few values.</p>
+<p class="nt key"><b>Key idea:</b> A golden path is the easy, approved way to do a common job. Here, a golden path is a set of templates.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>ComponentType: what a “web service” means here</h3>
+<p>A ComponentType (or ClusterComponentType, shared by the whole cluster) is a template for one kind of workload. It sets the workload type (deployment, statefulset, cronjob, job or proxy) and the Kubernetes objects to create, written as templates with CEL expressions.</p>
+<p>It also declares a parameter schema (OpenAPI v3): the few values a developer may set, with types, defaults and limits.</p>
+</section>
+<section class="st"><h3><span>Step 3 · Concept</span>Trait: add-ons a component can switch on</h3>
+<p>A Trait adds something to a component without a new ComponentType: autoscaling, a persistent volume, an extra sidecar.</p>
+<p>A Trait can create new objects or patch the ones the ComponentType made (with JSON Patch). The developer just lists the traits they want on their Component.</p>
+<p class="nt good"><b>Good to know:</b> Traits keep the number of ComponentTypes small: one web-service type, many optional add-ons.</p></section>
+<section class="st"><h3><span>Step 4 · Concept</span>Workflow: how source code becomes an image</h3>
+<p>A Workflow is a build template, usually an Argo Workflow: clone the repo, build with a Dockerfile or buildpacks, push the image.</p>
+<p>A ComponentType lists which Workflows it allows (allowedWorkflows), so a web service can only be built in approved ways.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Concept</span>ResourceType: databases and queues on demand</h3>
+<p>A ResourceType is a template for managed infrastructure, such as a PostgreSQL database or a message queue. A developer asks for one with a Resource in their project.</p>
+<p>The ResourceType’s outputs (host, password…) reach the component as references to Secrets or ConfigMaps, or as plain values. By default, deleting the Resource deletes the database (retainPolicy: Delete).</p>
+<p class="nt warn"><b>Watch out:</b> For data you can’t lose, have the platform set retainPolicy so a deleted Resource keeps the database.</p></section>
+<section class="st"><h3><span>Step 6 · Concept</span>ProjectType: what every new project gets</h3>
+<p>A ProjectType sets up a project’s base in each environment: its namespace, default-deny NetworkPolicies, ResourceQuotas and RBAC.</p>
+<p>The built-in default ClusterProjectType creates only the namespace. Most companies write their own with the network and quota rules they need.</p>
+</section>
+<section class="st"><h3><span>Step 7 · Concept</span>Environments and the deployment pipeline</h3>
+<p>An Environment (development, staging, production…) points at a data plane. A DeploymentPipeline says which promotions are allowed, for example development → staging → production.</p>
+<p>These are platform resources too: developers can promote along the pipeline but can’t invent a new path.</p>
+
+<table><thead><tr><th>Resource</th><th>Written by</th><th>Example</th></tr></thead><tbody><tr><td>ComponentType, Trait, Workflow</td><td>Platform</td><td>web-service, autoscale, docker-build</td></tr><tr><td>ResourceType, ProjectType</td><td>Platform</td><td>postgres, team-project</td></tr><tr><td>Environment, DeploymentPipeline</td><td>Platform</td><td>dev → staging → prod</td></tr><tr><td>Project, Component, Resource</td><td>Developer</td><td>shop, orders, orders-db</td></tr></tbody></table>
+<pre><code>kubectl get environments,deploymentpipelines</code></pre></section>
+<section class="st"><h3><span>Step 8 · Solution</span>What the developer actually writes</h3>
+<p>The developer’s Component names a ComponentType (deployment/web-service), sets the parameters the schema allows, lists any traits and points at the source repo and Workflow.</p>
+<p>From that short file, the platform builds the image and creates the Deployment, Service and HTTPRoute with the company’s defaults.</p>
+<p class="nt key"><b>Key idea:</b> A dozen lines from the developer, hundreds of lines of correct Kubernetes from the templates.</p>
+<pre><code>kubectl apply -f orders-component.yaml</code></pre></section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: strict enough, flexible enough</h3>
+<p>The parameter schema rejects values outside the rules: here, the template allows at most 10 replicas, so 50 is refused before anything is deployed.</p>
+<p>Templates that are too strict push teams back to raw YAML. Templates that are too loose let every team drift. Start small, watch what teams ask for, and add parameters or traits as needed.</p>
+<p class="nt warn"><b>Watch out:</b> If many teams ask for the same exception, it belongs in the template.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: templates in, Kubernetes out</h3>
+<p>The platform team writes ComponentTypes, Traits, Workflows, ResourceTypes, ProjectTypes, Environments and pipelines. Developers write Projects, Components and Resources that use them.</p>
+<p>Next lesson: what happens after the Component exists, from the build to production.</p>
+</section>
+<a class="cta" href="../../../#ocgolden-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/ocplanes/" rel="prev">Previous lesson: OpenChoreo: a developer platform on Kubernetes</a><a href="../../../en/lesson/ocrelease/" rel="next">Next lesson: Build once, promote everywhere</a></nav>
+</main>
+</body>
+</html>

@@ -102,8 +102,6 @@
       $('#crumb').innerHTML = `0${les.mod + 1}. ${esc(TX().mods[les.mod])} <span style="margin:0 6px">/</span> <b>${esc(les.title)}</b>`;
       $('#title').textContent = U_('simT'); $('#lede').textContent = U_('simLede');
       $('#chips').innerHTML = `<span class="chip a">◷ ${esc(U_('simChipTime'))}</span><span class="chip b">▶ ${esc(U_('simTag'))}</span>`;
-      $('#learn').innerHTML = U_('simGoals').split('|').map(g => `<li><i></i>${esc(g)}</li>`).join('');
-      $('#exam').hidden = true;
       if (window.K8STERM) K8STERM.step({ lesson: 'sim', step: 0, title: '', cmd: null, sc: { e: [] }, lang: LANG, hostOf });
       document.title = `${U_('simT')} · Kubernetes Visual`;
       build(); applyUI(); last = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);

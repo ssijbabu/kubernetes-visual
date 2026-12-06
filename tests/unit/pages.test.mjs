@@ -16,19 +16,19 @@ test('páginas e sitemap no disco estão iguais ao gerador (rode node scripts/ge
   }
 });
 
-test('uma página por lição em cada idioma, com canonical, hreflang, Open Graph e link para a lição interativa', () => {
-  for (const id of LESSON_ORDER) for (const [lang, path, up] of [['pt', `licao/${id}/`, '../../'], ['en', `en/lesson/${id}/`, '../../../']]) {
+test('uma página por lição, com canonical, Open Graph e link para a lição interativa', () => {
+  for (const id of LESSON_ORDER) for (const [lang, path, up] of [['en', `en/lesson/${id}/`, '../../../']]) {
     const h = files[path + 'index.html'];
     assert.ok(h, `${lang} ${id}`);
     assert.ok(h.includes(`<link rel="canonical" href="${BASE}${path}">`), `${path} canonical`);
-    assert.ok(h.includes('hreflang="pt-BR"') && h.includes('hreflang="en"') && h.includes('hreflang="x-default"'), `${path} hreflang`);
+    assert.ok(!h.includes('hreflang'), `${path} sem hreflang (só inglês)`);
     assert.ok(/<meta property="og:title" content="[^"]+">/.test(h) && /<meta name="description" content="[^"]{30,}">/.test(h), `${path} meta`);
-    assert.ok(h.includes(`href="${up}?lang=${lang}#${id}-1"`), `${path} link interativo`);
+    assert.ok(h.includes(`href="${up}#${id}-1"`), `${path} link interativo`);
     JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
   }
 });
 
-test('sitemap lista a raiz e as 2 versões de cada lição', () => {
+test('sitemap lista a raiz e cada lição', () => {
   const n = (files['sitemap.xml'].match(/<loc>/g) || []).length;
-  assert.equal(n, 1 + LESSON_ORDER.length * 2);
+  assert.equal(n, 1 + LESSON_ORDER.length);
 });

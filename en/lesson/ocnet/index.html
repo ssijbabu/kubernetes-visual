@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cells: project isolation and traffic — Kubernetes Visual</title>
+<meta name="description" content="Each OpenChoreo project becomes a cell: a namespace with its own network rules. See what can talk inside a cell, what is blocked, and how traffic enters and leaves through gateways. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocnet/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Cells: project isolation and traffic">
+<meta property="og:description" content="Each OpenChoreo project becomes a cell: a namespace with its own network rules. See what can talk inside a cell, what is blocked, and how traffic enters and leaves through gateways.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocnet/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cells: project isolation and traffic">
+<meta name="twitter:description" content="Each OpenChoreo project becomes a cell: a namespace with its own network rules. See what can talk inside a cell, what is blocked, and how traffic enters and leaves through gateways.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cells: project isolation and traffic","description":"Each OpenChoreo project becomes a cell: a namespace with its own network rules. See what can talk inside a cell, what is blocked, and how traffic enters and leaves through gateways.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/ocnet/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Platform engineering</p>
+<h1>Cells: project isolation and traffic</h1>
+<p class="lede">Each OpenChoreo project becomes a cell: a namespace with its own network rules. See what can talk inside a cell, what is blocked, and how traffic enters and leaves through gateways.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../#ocnet-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Many teams, one cluster</h3>
+<p>The shop, payments and analytics teams all deploy to the same data plane. Without rules, any pod could call any other pod, including the payments database.</p>
+<p>OpenChoreo gives each project a boundary so teams share the cluster without sharing everything.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>A project becomes a cell</h3>
+<p>When a project is deployed to an environment, it becomes a cell: a namespace with network policies and security limits around it.</p>
+<p>The cell’s namespace and base resources come from the project’s ProjectType, one per environment.</p>
+<p class="nt key"><b>Key idea:</b> Project in the platform, cell on the cluster: the same boundary, seen from two sides.</p>
+<pre><code>kubectl get ns -l openchoreo.dev/project</code></pre></section>
+<section class="st"><h3><span>Step 3 · Concept</span>Inside a cell: normal cluster networking</h3>
+<p>Components in the same cell talk to each other over normal cluster networking: web calls api, api calls db.</p>
+<p>Inside the cell, the team can build its app however it likes.</p>
+</section>
+<section class="st"><h3><span>Step 4 · Problem</span>Across cells: blocked by default</h3>
+<p>The reports component in analytics tries to read the payments database directly. Network policies stop it at the cell boundary.</p>
+<p>OpenChoreo uses Cilium to enforce these policies. Traffic between cells has to go through a gateway.</p>
+<p class="nt warn"><b>Watch out:</b> A database that every pod in the cluster can reach is one stolen pod away from a data leak.</p></section>
+<section class="st"><h3><span>Step 5 · Concept</span>Northbound: traffic from the internet</h3>
+<p>A component lists its endpoints in its Workload, for example an HTTP endpoint on port 8080. Setting its visibility to external publishes it to the internet.</p>
+<p>Internet traffic enters through the northbound gateway, which handles load balancing and TLS, and is routed to the cell with Gateway API HTTPRoutes (implemented by kgateway).</p>
+</section>
+<section class="st"><h3><span>Step 6 · Solution</span>Calling another cell: declare it</h3>
+<p>shop’s api needs payments. The api’s Workload declares it under dependencies.endpoints.</p>
+<p>The call leaves through shop’s outbound (eastbound) gateway and enters payments through its westbound gateway, the entry for traffic from other cells.</p>
+
+<table><thead><tr><th>Gateway</th><th>Traffic</th></tr></thead><tbody><tr><td>Northbound</td><td>From the internet into a cell</td></tr><tr><td>Westbound</td><td>From other cells into this cell</td></tr><tr><td>Eastbound</td><td>From this cell to other cells</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 7 · Concept</span>The platform wires the address</h3>
+<p>Because the dependency is declared, the platform finds the target address and gives it to the api container as an environment variable. It also sets up the network policy for that call.</p>
+<p>No hard-coded hostnames: the same release works in development, staging and production.</p>
+<p class="nt good"><b>Good to know:</b> The list of declared dependencies is also a map of who calls whom, which helps reviews and incidents.</p></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Secrets stay on the data plane</h3>
+<p>Secret values come from a secret store (OpenBao in the quick start) through the External Secrets Operator, straight into the data plane.</p>
+<p>The control plane only keeps a reference: the secret’s name and key. A breach of the control plane doesn’t hand out the passwords.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: declare first, or it fails</h3>
+<p>Default deny means an undeclared call fails, often as a timeout that looks like a bug in the code.</p>
+<p>When a call between components fails, check first whether it is declared under dependencies, then look at the gateways and network policies.</p>
+<p class="nt warn"><b>Watch out:</b> Timeouts between components after a deploy usually mean a missing dependency, not a broken service.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: cells and gateways</h3>
+<p>Each project is a cell. Inside it, components talk freely. Traffic from the internet comes through the northbound gateway, and traffic between cells goes through the westbound and eastbound gateways, only for declared dependencies.</p>
+<p>That completes the platform engineering module: planes, golden paths, releases and cells.</p>
+</section>
+<a class="cta" href="../../../#ocnet-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/ocrelease/" rel="prev">Previous lesson: Build once, promote everywhere</a></nav>
+</main>
+</body>
+</html>

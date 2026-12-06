@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/images/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/images/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Container images">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Container images">
 <meta name="twitter:description" content="How an image is built in layers, published, and kept small and safe.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Fundamentals · <a href="../../../licao/images/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Fundamentals</p>
 <h1>Container images</h1>
 <p class="lede">How an image is built in layers, published, and kept small and safe.</p>
 <p class="chips"><span>10 min</span><span>Beginner</span><span>9 steps</span></p>
-<a class="cta" href="../../../?lang=en#images-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#images-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Read a Dockerfile</li><li>Understand layers and cache</li><li>Publish an image to a registry</li><li>Do multi-stage builds</li><li>Use tags responsibly</li><li>Make the image safer</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>An image is a stack of layers</h3>
 <p>An image isn’t a single file: it’s a stack of layers, one on top of the other. Each Dockerfile instruction creates a layer.</p>
@@ -90,7 +84,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Small, pinned to a version, no root, and with layers in the right order.</p>
 
 <table><thead><tr><th>Practice</th><th>Why</th></tr></thead><tbody><tr><td>Multi-stage</td><td>Small final image</td></tr><tr><td>Layer order</td><td>Fast cache</td></tr><tr><td>Versioned tag</td><td>Predictable deploys</td></tr><tr><td>Non-root USER</td><td>Less risk</td></tr><tr><td>Minimal base</td><td>Fewer known flaws</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#images-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#images-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/cluster/" rel="prev">Previous lesson: Anatomy of a cluster</a><a href="../../../en/lesson/pods/" rel="next">Next lesson: Pods and Deployments</a></nav>
 </main>
 </body>

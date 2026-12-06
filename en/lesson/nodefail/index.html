@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/nodefail/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/nodefail/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/nodefail/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="When a node goes down">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="When a node goes down">
 <meta name="twitter:description" content="What happens, minute by minute, when a cluster machine disappears, and why pods don’t move house right away.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Operations · <a href="../../../licao/nodefail/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Operations</p>
 <h1>When a node goes down</h1>
 <p class="lede">What happens, minute by minute, when a cluster machine disappears, and why pods don’t move house right away.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>12 steps</span></p>
-<a class="cta" href="../../../?lang=en#nodefail-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#nodefail-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Understand node heartbeats</li><li>Know how long until a node turns NotReady</li><li>Understand automatic taints and the 5-minute toleration</li><li>See why StatefulSets and volumes get stuck</li><li>Unblock things with the out-of-service taint</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Every node says it’s alive</h3>
 <p>The cluster has three nodes. The API runs 3 replicas, one per node, and the database (db-0, from a StatefulSet) runs on node-3 with its disk.</p>
@@ -111,7 +105,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>To suffer less: run at least 2 replicas, spread them across nodes (topologySpreadConstraints or anti-affinity) and use retries. A PodDisruptionBudget doesn’t protect against a machine dying; it only applies to planned evictions such as a drain.</p>
 
 <table><thead><tr><th>When</th><th>What happens</th></tr></thead><tbody><tr><td>0 s</td><td>The node stops reporting; nothing changes in kubectl</td></tr><tr><td>~50 s</td><td>NotReady, pods leave Services, unreachable taints</td></tr><tr><td>~5 min 50 s</td><td>Pods evicted; the Deployment recreates them elsewhere</td></tr><tr><td>StatefulSet</td><td>Waits for confirmation: out-of-service or --force</td></tr><tr><td>RWO volume</td><td>Only released with out-of-service or after 6 more min</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#nodefail-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#nodefail-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/probes/" rel="prev">Previous lesson: Health checks: readiness, liveness and startup</a><a href="../../../en/lesson/helm/" rel="next">Next lesson: Helm and Kustomize</a></nav>
 </main>
 </body>

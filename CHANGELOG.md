@@ -4,6 +4,17 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Changed — internal training site
+- **No certification tracks:** removed the CKA, CKAD and CKS pages, the “On the exam” box, the KCNA/KCSA mock exams and the top tabs. Old links (`#cka`, `#ckad`, `#cks`, `#quiz…`) now open the course. Lesson text that talked about the exams was reworded for day-to-day work; module 06 is now “Advanced security”.
+- **English only:** removed the Portuguese version (texts, `licao/` pages, language menu, PT/EN parity check). Old `?lang=pt` links open the English site.
+- **Simpler lesson screen:** removed the side-menu Progress card and the “You will learn” card; the “In this lesson” step tracker now sits at the top, above the diagram.
+- **Credit:** removed the header LinkedIn badge and the side-menu line with the Kubernetes version and the content attribution. Credit remains in README and LICENSE-CONTENT.md.
+- **Professional redesign:** neutral slate palette, thin borders and soft shadows, system sans-serif for the interface, Kubernetes blue as the single accent.
+
+### Added
+- **Lessons:** “Node allocatable” (Operations) and “Cluster upgrade” (Cluster administration).
+- **Module 07, Platform engineering (OpenChoreo, v1.3):** four lessons: the planes (control, workflow, data, observability), golden paths (ComponentType, Trait, Workflow, ResourceType, ProjectType, pipelines), build once and promote (WorkflowRun, ComponentRelease, ReleaseBinding, rollback) and cells (project isolation, gateways, declared dependencies).
+
 ### Changed — live traffic in the diagrams
 - **New traffic engine** (`js/renderer.js`), modelled on the behaviour of designed-to-scale.vercel.app (our own code): each dot moves at a **constant speed in px/s**, whatever the arrow's length. Before, the duration was fixed, so dots on short arrows crawled and dots on long ones raced, up to 4× apart. Dots are born continuously and **stop before the arrowhead**.
 - **Arrival**: a green ring grows and fades where the request arrives (0.45 s). Error flows end in a red burst with an X (0.65 s).

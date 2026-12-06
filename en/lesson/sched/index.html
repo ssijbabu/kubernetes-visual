@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sched/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/sched/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sched/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Scheduling: resources, affinity and taints">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scheduling: resources, affinity and taints">
 <meta name="twitter:description" content="How to decide where each pod runs: CPU and memory bookings, quotas, labels, affinities, taints and node maintenance.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Operations · <a href="../../../licao/sched/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Operations</p>
 <h1>Scheduling: resources, affinity and taints</h1>
 <p class="lede">How to decide where each pod runs: CPU and memory bookings, quotas, labels, affinities, taints and node maintenance.</p>
 <p class="chips"><span>13 min</span><span>Intermediate</span><span>12 steps</span></p>
-<a class="cta" href="../../../?lang=en#sched-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#sched-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Understand requests, limits and QoS classes</li><li>Limit namespaces with LimitRange and ResourceQuota</li><li>Pick nodes with nodeSelector and affinity</li><li>Use taints and tolerations</li><li>Do maintenance with cordon and drain</li><li>Understand static pods and nodeName</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Recap: who picks the node</h3>
 <p>Every new pod without a node goes through the scheduler. It rules out nodes that won’t do and scores the rest.</p>
@@ -105,7 +99,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Resources say how much, labels and affinities say where, taints say where not.</p>
 
 <table><thead><tr><th>Feature</th><th>Effect</th></tr></thead><tbody><tr><td>requests/limits</td><td>Booking and ceiling per container</td></tr><tr><td>LimitRange/Quota</td><td>Defaults and totals per namespace</td></tr><tr><td>nodeSelector/affinity</td><td>Pulls to certain nodes</td></tr><tr><td>taint/toleration</td><td>Keeps away from certain nodes</td></tr><tr><td>cordon/drain</td><td>Takes a node out of use</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#sched-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#sched-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/escala/" rel="prev">Previous lesson: Autoscaling</a><a href="../../../en/lesson/alloc/" rel="next">Next lesson: Node allocatable: how much room pods really get</a></nav>
 </main>
 </body>

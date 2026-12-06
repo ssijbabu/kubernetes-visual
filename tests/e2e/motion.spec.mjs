@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { open } from './helpers.mjs';
 
 test('folhear passos rápido desenha pronto (sem entrada nem câmera); passo a passo continua animado', async ({ page }) => {
-  const errors = await open(page, 'pods-1', 'pt');
+  const errors = await open(page, 'pods-1');
   await expect(page.locator('#title')).not.toBeEmpty();
   await page.waitForTimeout(500);
   await page.keyboard.press('ArrowRight');                         // um passo, com calma
@@ -21,10 +21,10 @@ test('folhear passos rápido desenha pronto (sem entrada nem câmera); passo a p
 });
 
 test('tudo que é clicável responde ao clique e muda de cor com transição curta', async ({ page }) => {
-  await open(page, 'pods-1', 'pt');
+  await open(page, 'pods-1');
   const css = await page.evaluate(() => {
     const t = s => { const e = document.querySelector(s); return e && getComputedStyle(e).transitionProperty; };
-    return { tab: t('.tabs button'), pop: t('#next'), ib: t('#langB'), chip: t('.tchips button'), exam: t('.exseg button') };
+    return { tab: t('.tabs button'), pop: t('#next'), ib: t('#theme'), chip: t('.tchips button'), exam: t('.exseg button') };
   });
   for (const [k, v] of Object.entries(css)) if (v) expect(v, k).toContain('transform');
   // a regra :active existe para as abas, opções do simulado e chips do terminal
@@ -33,7 +33,7 @@ test('tudo que é clicável responde ao clique e muda de cor com transição cur
 });
 
 test('hover com movimento só vale com mouse (não gruda em tela de toque)', async ({ page }) => {
-  await open(page, 'pods-1', 'pt');
+  await open(page, 'pods-1');
   const loose = await page.evaluate(() => {
     const out = [];
     const walk = (rules, inHover) => { for (const r of rules) {
@@ -48,7 +48,7 @@ test('hover com movimento só vale com mouse (não gruda em tela de toque)', asy
 
 test('dicas do trilho: a primeira espera, as seguintes aparecem na hora', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await open(page, 'pods-1', 'pt');
+  await open(page, 'pods-1');
   await page.evaluate(() => { if (!document.body.classList.contains('sidecol')) window.toggleSide(); });
   const a = page.locator('#rail .rb[data-m="0"]'), b = page.locator('#rail .rb[data-m="1"]');
   await a.hover();
@@ -61,21 +61,8 @@ test('dicas do trilho: a primeira espera, as seguintes aparecem na hora', async 
   await expect(page.locator('#rail')).not.toHaveClass(/warm/, { timeout: 1500 });
 });
 
-test('menu de idioma: anima ao clicar com o mouse, abre direto pelo teclado', async ({ page }) => {
-  await open(page, 'pods-1', 'pt');
-  await page.locator('#langB').click();
-  await expect(page.locator('#langM')).toBeVisible();
-  await expect(page.locator('#langM')).not.toHaveAttribute('data-instant', '');
-  expect(await page.locator('#langM').evaluate(e => getComputedStyle(e).transformOrigin)).not.toMatch(/^50% 50%|center/);
-  await page.locator('#langB').click();
-  await page.locator('#langB').focus();
-  await page.keyboard.press('Enter');
-  await expect(page.locator('#langM')).toBeVisible();
-  await expect(page.locator('#langM')).toHaveAttribute('data-instant', '');
-});
-
 test('destaque vindo do terminal pisca uma cópia com filtro fixo e some sozinho', async ({ page }) => {
-  const errors = await open(page, 'pods-9', 'pt');
+  const errors = await open(page, 'pods-9');
   const inp = page.locator('#term input');
   await inp.fill('kubectl get pods');
   await inp.press('Enter');
@@ -88,7 +75,7 @@ test('destaque vindo do terminal pisca uma cópia com filtro fixo e some sozinho
 
 test('movimento reduzido: bolinhas aparecem paradas ao longo das setas (não somem)', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  const errors = await open(page, 'porque-4', 'pt');
+  const errors = await open(page, 'porque-4');
   await expect(page.locator('#pk g.pkst').first()).toBeAttached({ timeout: 4000 });
   const r = await page.evaluate(() => {
     const gs = [...document.querySelectorAll('#pk g')];
@@ -104,16 +91,15 @@ test('movimento reduzido: bolinhas aparecem paradas ao longo das setas (não som
   expect(errors).toEqual([]);
 });
 
-test('movimento reduzido: menu de idioma e botões sem transição', async ({ page }) => {
+test('movimento reduzido: botões sem transição', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await open(page, 'pods-1', 'pt');
-  expect(await page.locator('#langM').evaluate(e => getComputedStyle(e).transitionDuration)).toBe('0s');
+  await open(page, 'pods-1');
   expect(await page.locator('#next').evaluate(e => getComputedStyle(e).transitionDuration)).toBe('0s');
 });
 
 // Motor de tráfego (inspirado no comportamento de designed-to-scale.vercel.app; código próprio)
 test('tráfego: velocidade constante em qualquer seta, anel na chegada e pausa congela', async ({ page }) => {
-  const errors = await open(page, 'escala-3', 'pt');
+  const errors = await open(page, 'escala-3');
   await expect.poll(() => page.evaluate(() => PK.ps.length)).toBeGreaterThan(0);
   const speeds = await page.evaluate(async () => {
     const snap = () => PK.ps.map(p => [p, p.d, p.back]);
@@ -133,23 +119,23 @@ test('tráfego: velocidade constante em qualquer seta, anel na chegada e pausa c
 });
 
 test('tráfego: health check vai vazado, processa no destino e volta preenchido', async ({ page }) => {
-  await open(page, 'probes-3', 'pt');
+  await open(page, 'probes-3');
   await expect(page.locator('#pk g.pkt.hc.held').first()).toBeAttached({ timeout: 5000 });
   await expect(page.locator('#pk g.pkt.hc.back').first()).toBeAttached({ timeout: 5000 });
 });
 
 test('botão Animar: só com movimento reduzido; liga as bolinhas andando e fica salvo', async ({ page }) => {
-  await open(page, 'escala-3', 'pt');
+  await open(page, 'escala-3');
   await expect(page.locator('#motionB')).toBeHidden();                            // sem movimento reduzido, nem aparece
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.reload(); await expect(page.locator('#title')).not.toBeEmpty();
   const b = page.locator('#motionB');
   await expect(b).toBeVisible();
-  await expect(b).toHaveText('Animar');
+  await expect(b).toHaveText('Animate');
   await expect(page.locator('#pk g.pkst').first()).toBeAttached();
   await b.click();
   await expect(b).toHaveAttribute('aria-pressed', 'true');
-  await expect(b).toHaveText('Parar animação');
+  await expect(b).toHaveText('Stop animating');
   await expect.poll(() => page.evaluate(() => PK.ps.length)).toBeGreaterThan(0);
   await page.reload(); await expect(page.locator('#title')).not.toBeEmpty();     // continua ligado depois de recarregar
   await expect(page.locator('#motionB')).toHaveAttribute('aria-pressed', 'true');
@@ -159,14 +145,14 @@ test('botão Animar: só com movimento reduzido; liga as bolinhas andando e fica
 });
 
 test('health check responde conforme o pod: “não” volta vermelho; pod morto não responde', async ({ page }) => {
-  await open(page, 'service-6', 'pt');                                            // readiness falhando: volta vermelho
+  await open(page, 'service-6');                                            // readiness falhando: volta vermelho
   await expect(page.locator('#pk g.pkt.hc.back.no').first()).toBeAttached({ timeout: 5000 });
   await expect.poll(() => page.locator('#pk g.fx-fail').count(), { timeout: 5000 }).toBeGreaterThan(0);
-  await open(page, 'service-7', 'pt');                                            // pod fora da lista (morto): sem resposta
+  await open(page, 'service-7');                                            // pod fora da lista (morto): sem resposta
   await page.waitForTimeout(1500);                                                // setas do passo novo desenhadas
   await expect.poll(() => page.locator('#pk g.fx-fail').count(), { timeout: 5000 }).toBeGreaterThan(0);
   for (let i = 0; i < 10; i++) { expect(await page.locator('#pk g.pkt.hc.back').count()).toBe(0); await page.waitForTimeout(120); }
-  await open(page, 'probes-3', 'pt');                                             // saudável: volta verde
+  await open(page, 'probes-3');                                             // saudável: volta verde
   await page.waitForTimeout(1500);
   await expect(page.locator('#pk g.pkt.hc.back:not(.no)').first()).toBeAttached({ timeout: 5000 });
 });

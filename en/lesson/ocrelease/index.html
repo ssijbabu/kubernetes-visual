@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build once, promote everywhere — Kubernetes Visual</title>
+<meta name="description" content="How a git commit becomes a running app in development, then staging, then production: WorkflowRun, Workload, ComponentRelease and ReleaseBinding, plus rollback. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocrelease/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Build once, promote everywhere">
+<meta property="og:description" content="How a git commit becomes a running app in development, then staging, then production: WorkflowRun, Workload, ComponentRelease and ReleaseBinding, plus rollback.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocrelease/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Build once, promote everywhere">
+<meta name="twitter:description" content="How a git commit becomes a running app in development, then staging, then production: WorkflowRun, Workload, ComponentRelease and ReleaseBinding, plus rollback.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Build once, promote everywhere","description":"How a git commit becomes a running app in development, then staging, then production: WorkflowRun, Workload, ComponentRelease and ReleaseBinding, plus rollback.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/ocrelease/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Platform engineering</p>
+<h1>Build once, promote everywhere</h1>
+<p class="lede">How a git commit becomes a running app in development, then staging, then production: WorkflowRun, Workload, ComponentRelease and ReleaseBinding, plus rollback.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../#ocrelease-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>A new commit lands on main</h3>
+<p>The orders service runs release r2 in all three environments. A developer merges a fix to main.</p>
+<p>The goal: run exactly the same build in development, then staging, then production, changing only the settings that differ between them.</p>
+</section>
+<section class="st"><h3><span>Step 2 · Concept</span>WorkflowRun: the build</h3>
+<p>A WorkflowRun is one run of the component’s Workflow. A git webhook, the portal or the CLI can start it.</p>
+<p>It runs on the workflow plane as an Argo Workflow: clone the commit, build the image, push it to the registry tagged with the commit.</p>
+
+<pre><code>kubectl get workflowruns</code></pre></section>
+<section class="st"><h3><span>Step 3 · Concept</span>Workload: what the app needs to run</h3>
+<p>The Workload is the app’s runtime contract: the container image, its environment variables, the endpoints it exposes (HTTP on :8080, for example) and what it depends on.</p>
+<p>The build updates the Workload with the new image.</p>
+</section>
+<section class="st"><h3><span>Step 4 · Concept</span>ComponentRelease: a frozen snapshot</h3>
+<p>A ComponentRelease freezes the Workload, the ComponentType version and the parameters into one release that can’t change. Here it is r3.</p>
+<p>Because it can’t change, “r3 in staging” and “r3 in production” are the same thing. What you tested is what you ship.</p>
+<p class="nt key"><b>Key idea:</b> Build once. Environments get the same release, never a rebuild.</p></section>
+<section class="st"><h3><span>Step 5 · Solution</span>ReleaseBinding: put r3 in development</h3>
+<p>A ReleaseBinding links one release to one environment. The development binding now points at r3.</p>
+<p>The controller renders the release into the final Kubernetes objects for that environment and applies them on its data plane.</p>
+
+<pre><code>kubectl get releasebindings</code></pre></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Promote to staging</h3>
+<p>Promoting means pointing the staging binding at the same release, r3. Nothing is rebuilt.</p>
+<p>Settings that differ per environment, such as replicas or a database URL, live on the binding (environmentConfigs), not in the release.</p>
+
+<table><thead><tr><th>Setting</th><th>development</th><th>staging</th><th>production</th></tr></thead><tbody><tr><td>Release</td><td>r3</td><td>r3</td><td>r2</td></tr><tr><td>Replicas</td><td>1</td><td>2</td><td>3</td></tr><tr><td>Database</td><td>dev-db</td><td>staging-db</td><td>prod-db</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 7 · Problem</span>Staging finds a bug</h3>
+<p>r3 fails in staging under real-looking traffic. Production is not affected: its binding still points at r2.</p>
+<p>This is the point of staging: the same release that would have gone to production failed somewhere safe.</p>
+<p class="nt warn"><b>Watch out:</b> Releases only move when someone moves them. A broken release can’t spread by itself.</p></section>
+<section class="st"><h3><span>Step 8 · Solution</span>Rollback: point back to r2</h3>
+<p>Rolling back is the same move as promoting, in the other direction: point the staging binding back at r2.</p>
+<p>r2 is still there, unchanged, so the rollback is fast and predictable. The fix goes into a new commit and a new release.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Trade-off</span>Trade-off: promotion is always a decision</h3>
+<p>OpenChoreo never creates or moves bindings automatically, and the DeploymentPipeline lists the allowed paths. Jumping from development straight to production is refused.</p>
+<p>That is slower than “deploy every commit everywhere”, but every change in production is a release someone chose, and you can see which release runs where.</p>
+<p class="nt good"><b>Good to know:</b> Automation can still drive it: a CI job or GitOps tool can move bindings, under the same pipeline rules.</p></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: commit, build, release, bind</h3>
+<p>A WorkflowRun builds the image, the Workload describes how to run it, a ComponentRelease freezes it, and a ReleaseBinding per environment deploys it. Promotion and rollback both just move a binding.</p>
+<p>Next lesson: how each project is isolated and how traffic gets in.</p>
+</section>
+<a class="cta" href="../../../#ocrelease-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/ocgolden/" rel="prev">Previous lesson: Golden paths: templates the platform team writes</a><a href="../../../en/lesson/ocnet/" rel="next">Next lesson: Cells: project isolation and traffic</a></nav>
+</main>
+</body>
+</html>

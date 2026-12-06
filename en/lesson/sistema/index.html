@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sistema/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/sistema/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/sistema/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="System hardening: host, ports, AppArmor and seccomp">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="System hardening: host, ports, AppArmor and seccomp">
 <meta name="twitter:description" content="A node is just another Linux machine. Fewer packages, fewer ports and fewer privileges, plus kernel profiles that limit what a container can do.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Advanced security (CKS) · <a href="../../../licao/sistema/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Advanced security</p>
 <h1>System hardening: host, ports, AppArmor and seccomp</h1>
 <p class="lede">A node is just another Linux machine. Fewer packages, fewer ports and fewer privileges, plus kernel profiles that limit what a container can do.</p>
 <p class="chips"><span>13 min</span><span>Advanced</span><span>10 steps</span></p>
-<a class="cta" href="../../../?lang=en#sistema-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#sistema-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Cut the node’s packages, services and ports</li><li>Know which ports Kubernetes uses</li><li>Close the rest with a firewall</li><li>Apply least-privilege identity</li><li>Use AppArmor and seccomp in pods</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>What runs on the node</h3>
 <p>Besides the kubelet and containerd, node-1 runs sshd, an apache2 left over from a test and cups (printing). Every service is an open port and one more program that can have bugs.</p>
@@ -100,7 +94,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Remove what isn’t used from the node, close the remaining ports and limit each container with AppArmor and seccomp.</p>
 
 <table><thead><tr><th>Layer</th><th>Tool</th></tr></thead><tbody><tr><td>Packages and services</td><td>systemctl, apt</td></tr><tr><td>Ports</td><td>ss -tlnp, ufw, security group</td></tr><tr><td>Identity</td><td>users, sudo, IAM, RBAC</td></tr><tr><td>Files and capabilities</td><td>AppArmor</td></tr><tr><td>Syscalls</td><td>seccomp</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#sistema-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#sistema-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/hardening/" rel="prev">Previous lesson: Cluster security: CIS, API, tokens, metadata and TLS</a><a href="../../../en/lesson/isolamento/" rel="next">Next lesson: Isolation and encryption: Secrets, sandboxes and mTLS</a></nav>
 </main>
 </body>

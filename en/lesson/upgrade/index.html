@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cluster upgrade: from one version to the next — Kubernetes Visual</title>
+<meta name="description" content="Move a kubeadm cluster from v1.36 to v1.37 without losing the apps: the version rules, getting ready, control plane first, workers one by one, and what to do when it goes wrong. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/upgrade/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="Cluster upgrade: from one version to the next">
+<meta property="og:description" content="Move a kubeadm cluster from v1.36 to v1.37 without losing the apps: the version rules, getting ready, control plane first, workers one by one, and what to do when it goes wrong.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/upgrade/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cluster upgrade: from one version to the next">
+<meta name="twitter:description" content="Move a kubeadm cluster from v1.36 to v1.37 without losing the apps: the version rules, getting ready, control plane first, workers one by one, and what to do when it goes wrong.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Cluster upgrade: from one version to the next","description":"Move a kubeadm cluster from v1.36 to v1.37 without losing the apps: the version rules, getting ready, control plane first, workers one by one, and what to do when it goes wrong.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/upgrade/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT15M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Cluster administration</p>
+<h1>Cluster upgrade: from one version to the next</h1>
+<p class="lede">Move a kubeadm cluster from v1.36 to v1.37 without losing the apps: the version rules, getting ready, control plane first, workers one by one, and what to do when it goes wrong.</p>
+<p class="chips"><span>15 min</span><span>Intermediate</span><span>13 steps</span></p>
+<a class="cta" href="../../../#upgrade-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>v1.37 is out, the cluster is on v1.36</h3>
+<p>Kubernetes ships a new minor version about three times a year, and each one is supported for about 14 months. Staying behind means running without security fixes.</p>
+<p>Our cluster runs v1.36 everywhere: the control plane (API server, scheduler, controller manager, etcd) and the kubelet on each worker.</p>
+<p class="nt key"><b>Key idea:</b> An upgrade is a planned job, not a click: the cluster keeps serving the apps while you swap its parts one at a time.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>Which versions can live together (version skew)</h3>
+<p>During an upgrade, old and new parts run side by side. Kubernetes says how far apart they may be. The API server is the reference: nothing may be newer than it.</p>
+<p class="nt key"><b>Key idea:</b> This is why the API server goes first: it must always be the newest component in the cluster.</p>
+<table><thead><tr><th>Component</th><th>Allowed versus the API server</th></tr></thead><tbody><tr><td>Other API servers (HA)</td><td>Within 1 minor</td></tr><tr><td>scheduler, controller-manager</td><td>Same or 1 minor older</td></tr><tr><td>kubelet, kube-proxy</td><td>Same or up to 3 minors older</td></tr><tr><td>kubectl</td><td>1 minor older or newer</td></tr></tbody></table></section>
+<section class="st"><h3><span>Step 3 · Problem</span>One minor version at a time</h3>
+<p>It is tempting to jump straight from 1.36 to 1.38. kubeadm doesn’t allow it: kubeadm upgrade plan only offers the next minor version.</p>
+<p>Each minor version may migrate stored data and configuration in steps. Skipping one skips its migrations.</p>
+<p class="nt warn"><b>Watch out:</b> Far behind? Go 1.36 → 1.37 → 1.38, checking the cluster after each hop.</p>
+<pre><code>kubeadm upgrade plan</code></pre></section>
+<section class="st"><h3><span>Step 4 · Solution</span>Before anything: back up etcd</h3>
+<p>etcd holds the whole state of the cluster: every Deployment, Secret and Service. Take a snapshot before touching anything.</p>
+<p>Copy the snapshot off the machine. A backup stored only on the node being upgraded is not a backup.</p>
+<p class="nt good"><b>Good to know:</b> kubeadm upgrade apply also keeps copies of the old manifests in /etc/kubernetes/tmp, but the etcd snapshot is your real way back.</p>
+<pre><code>ETCDCTL_API=3 etcdctl snapshot save /opt/pre-upgrade.db</code></pre></section>
+<section class="st"><h3><span>Step 5 · Problem</span>Old manifests stop working</h3>
+<p>Each version can remove API versions that were deprecated before. When the cluster went to 1.25, policy/v1beta1 PodDisruptionBudget disappeared, and pipelines still applying that YAML failed with “no matches for kind”.</p>
+<p>Read the release notes and the deprecated API migration guide for the target version, and update manifests and Helm charts before the upgrade.</p>
+<p class="nt key"><b>Key idea:</b> Deprecated APIs warn before they disappear: kubectl prints a “Warning: … deprecated” line, and the API server counts them in the apiserver_requested_deprecated_apis metric.</p></section>
+<section class="st"><h3><span>Step 6 · Solution</span>Upgrade the kubeadm package first</h3>
+<p>The official package repository (pkgs.k8s.io) has one repository per minor version. Point the repository file at v1.37, then install the new kubeadm.</p>
+<p>The packages are “held” so a routine apt upgrade doesn’t change them by accident. Unhold, install the exact version, hold again.</p>
+
+<pre><code>apt-mark unhold kubeadm &amp;&amp; apt-get update &amp;&amp; apt-get install -y kubeadm='1.37.0-*' &amp;&amp; apt-mark hold kubeadm</code></pre></section>
+<section class="st"><h3><span>Step 7 · Solution</span>kubeadm upgrade apply on the first control plane</h3>
+<p>kubeadm upgrade plan checks the cluster and shows what will change. kubeadm upgrade apply v1.37.0 then replaces the static pods one by one: etcd, API server, controller manager, scheduler.</p>
+<p>It also renews the control plane certificates. If something fails along the way, kubeadm rolls back to the old manifests.</p>
+
+<pre><code>kubeadm upgrade apply v1.37.0</code></pre></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Other control plane nodes: kubeadm upgrade node</h3>
+<p>In a highly available cluster, upgrade apply runs only on the first control plane node. On the others you run kubeadm upgrade node, one node at a time.</p>
+<p>The load balancer keeps sending requests to the API servers that are up, so the API stays available throughout.</p>
+<p class="nt warn"><b>Watch out:</b> Never run upgrade apply on every control plane node. One apply, then upgrade node on the rest.</p>
+<pre><code>kubeadm upgrade node</code></pre></section>
+<section class="st"><h3><span>Step 9 · Solution</span>Workers, one at a time</h3>
+<p>For each worker: upgrade the kubeadm package and run kubeadm upgrade node, then kubectl drain so the pods are recreated on other nodes.</p>
+<p>Upgrade kubelet and kubectl, run systemctl daemon-reload and systemctl restart kubelet, then kubectl uncordon to put the node back to work. The control plane node’s own kubelet gets the same treatment.</p>
+<p class="nt key"><b>Key idea:</b> The order from the docs: kubeadm → kubeadm upgrade node → drain → kubelet and kubectl → restart kubelet → uncordon.</p>
+<pre><code>kubectl drain worker-1 --ignore-daemonsets</code></pre></section>
+<section class="st"><h3><span>Step 10 · Problem</span>Drain stuck on a PodDisruptionBudget</h3>
+<p>The api Deployment has 2 replicas and a PodDisruptionBudget with minAvailable: 2. Evicting one would break the promise, so the drain keeps retrying with “Cannot evict pod as it would violate the pod’s disruption budget”.</p>
+<p>Fix the cause, not the symptom: scale to 3 replicas first, or make the budget realistic (minAvailable: 1 or maxUnavailable: 1).</p>
+<p class="nt warn"><b>Watch out:</b> Deleting the PDB to get the drain through works, but takes away the protection the team put there on purpose.</p></section>
+<section class="st"><h3><span>Step 11 · Concept</span>Managed clusters: surge upgrades</h3>
+<p>On GKE, EKS or AKS the provider upgrades the control plane for you. Worker nodes are usually replaced instead of upgraded in place.</p>
+<p>A surge upgrade adds a new node on the new version, drains an old one, deletes it, and repeats. Apps move to fresh nodes and capacity never drops.</p>
+<p class="nt good"><b>Good to know:</b> Surge needs spare quota for the extra nodes. The same PodDisruptionBudgets still decide how fast nodes can be drained.</p></section>
+<section class="st"><h3><span>Step 12 · Trade-off</span>Trade-off: there is no downgrade</h3>
+<p>Kubernetes doesn’t support going back a minor version. If the cluster is broken after the upgrade, the way out is restoring the etcd snapshot onto control plane nodes at the old version.</p>
+<p>That is slow and risky, so the real safety net is practice: upgrade a staging cluster first, with the same add-ons and manifests.</p>
+<p class="nt warn"><b>Watch out:</b> A restore brings back the state of the moment of the snapshot. Anything created after it is lost.</p>
+<pre><code>etcdctl snapshot restore /opt/pre-upgrade.db --data-dir /var/lib/etcd-restore</code></pre></section>
+<section class="st"><h3><span>Step 13 · Summary</span>Summary: the upgrade checklist</h3>
+<p>The whole cluster is on v1.37 and the apps never stopped.</p>
+
+<table><thead><tr><th>Step</th><th>How</th></tr></thead><tbody><tr><td>1. Prepare</td><td>etcd snapshot, release notes, removed APIs</td></tr><tr><td>2. First control plane</td><td>kubeadm upgrade plan, kubeadm upgrade apply</td></tr><tr><td>3. Other control planes</td><td>kubeadm upgrade node</td></tr><tr><td>4. Each worker</td><td>upgrade node, drain, kubelet, restart, uncordon</td></tr><tr><td>5. Check</td><td>kubectl get nodes: every node on the new version</td></tr></tbody></table></section>
+<a class="cta" href="../../../#upgrade-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/kubeadm/" rel="prev">Previous lesson: Installing and maintaining the cluster with kubeadm</a><a href="../../../en/lesson/trouble/" rel="next">Next lesson: Cluster troubleshooting</a></nav>
+</main>
+</body>
+</html>

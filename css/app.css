@@ -607,3 +607,7 @@ h1{font-weight:650;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.022em;line-
 .qz a,.csrc a,.refv a{color:var(--acc);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent);text-underline-offset:2px}
 .qz a:hover,.csrc a:hover,.refv a:hover{text-decoration-color:currentColor}
 .qzc h2{font-weight:650;letter-spacing:-.015em}
+/* "In this lesson" no topo da coluna: compacto, para o diagrama caber em telas baixas */
+.trk{padding:10px 16px 6px}.trk .hd{margin-bottom:4px}
+.dot em{-webkit-line-clamp:1;margin-top:4px}
+@media(max-height:860px) and (min-width:1001px){.trk{display:flex;align-items:center;gap:18px;padding:8px 16px}.trk .hd{flex:none;flex-direction:column;gap:2px;margin:0;justify-content:center}.trk .dots{flex:1;min-width:0;padding:2px}.trk .dots .dot em{display:none!important}}

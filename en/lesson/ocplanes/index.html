@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenChoreo: a developer platform on Kubernetes — Kubernetes Visual</title>
+<meta name="description" content="Why teams put a platform on top of Kubernetes, and how OpenChoreo splits that work into planes: control, workflow, data and observability. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocplanes/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="OpenChoreo: a developer platform on Kubernetes">
+<meta property="og:description" content="Why teams put a platform on top of Kubernetes, and how OpenChoreo splits that work into planes: control, workflow, data and observability.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/ocplanes/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="OpenChoreo: a developer platform on Kubernetes">
+<meta name="twitter:description" content="Why teams put a platform on top of Kubernetes, and how OpenChoreo splits that work into planes: control, workflow, data and observability.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"OpenChoreo: a developer platform on Kubernetes","description":"Why teams put a platform on top of Kubernetes, and how OpenChoreo splits that work into planes: control, workflow, data and observability.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/ocplanes/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Platform engineering</p>
+<h1>OpenChoreo: a developer platform on Kubernetes</h1>
+<p class="lede">Why teams put a platform on top of Kubernetes, and how OpenChoreo splits that work into planes: control, workflow, data and observability.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
+<a class="cta" href="../../../#ocplanes-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>A developer just wants to ship a service</h3>
+<p>To put one small API on Kubernetes, a developer has to write a Deployment, a Service, an Ingress or HTTPRoute, a NetworkPolicy, a CI pipeline and the secrets wiring.</p>
+<p>Most of that is the same in every team, and getting it wrong is easy. So developers either copy YAML they don’t understand, or wait for the platform team.</p>
+<p class="nt warn"><b>Watch out:</b> Every team copying slightly different YAML is how a cluster drifts into a security and support problem.</p></section>
+<section class="st"><h3><span>Step 2 · Concept</span>An internal developer platform (IDP)</h3>
+<p>OpenChoreo is an open-source internal developer platform that runs on Kubernetes. It was started by WSO2 and is now an open community project.</p>
+<p>The developer describes what they want: “a web service, built from this repo, exposed on this port”. The platform decides how: which Kubernetes objects to create, with the company’s rules built in.</p>
+<p class="nt key"><b>Key idea:</b> Developers describe the what (a Component). Platform engineers decide the how, once, for everybody.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>Control plane: the brain, no apps</h3>
+<p>The control plane holds OpenChoreo’s own Kubernetes resources (CRDs in the openchoreo.dev API group), their controllers and the API.</p>
+<p>It never runs your applications. It turns what you asked for into concrete Kubernetes objects and sends them to the plane that should run them.</p>
+<p class="nt good"><b>Good to know:</b> Because everything is a Kubernetes resource, you can also use kubectl, GitOps tools and RBAC on it.</p>
+<pre><code>kubectl get crds | grep openchoreo.dev</code></pre></section>
+<section class="st"><h3><span>Step 4 · Concept</span>Data plane: where the apps run</h3>
+<p>A data plane is a Kubernetes cluster that runs your workloads, with a gateway (Gateway API, implemented by kgateway) in front for incoming traffic.</p>
+<p>An agent on the data plane opens an outbound WebSocket to the control plane. The data plane needs no inbound ports for management, which makes it easier to put in another network or cloud.</p>
+<p class="nt key"><b>Key idea:</b> The data plane calls home; the control plane never has to reach in.</p></section>
+<section class="st"><h3><span>Step 5 · Concept</span>Workflow plane: builds and automation</h3>
+<p>The workflow plane runs builds and other automation as Argo Workflows. A build clones the repo, builds a container image and pushes it to a registry.</p>
+<p>Keeping builds off the data plane means a heavy build never steals CPU from production traffic.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Concept</span>Observability plane: logs, metrics, traces</h3>
+<p>The observability plane collects logs, metrics and OpenTelemetry traces from the other planes. By default it uses OpenSearch for logs and traces and Prometheus for metrics.</p>
+<p>The portal reads from it, so a developer sees their component’s logs and metrics without needing access to the cluster.</p>
+<p class="nt good"><b>Good to know:</b> The backends sit behind adapters, so a company can plug in the tools it already runs.</p></section>
+<section class="st"><h3><span>Step 7 · Concept</span>One control plane, many data planes</h3>
+<p>The planes can share one cluster (good for trying it out) or live in separate clusters. A common setup is one control plane with a data plane for development and another for production.</p>
+<p>Each plane is registered with a resource such as ClusterDataPlane, ClusterWorkflowPlane or ClusterObservabilityPlane.</p>
+
+<table><thead><tr><th>Plane</th><th>Job</th><th>Registered as</th></tr></thead><tbody><tr><td>Control</td><td>Resources, controllers, API</td><td>(where OpenChoreo is installed)</td></tr><tr><td>Data</td><td>Runs workloads, gateway</td><td>ClusterDataPlane</td></tr><tr><td>Workflow</td><td>Builds with Argo Workflows</td><td>ClusterWorkflowPlane</td></tr><tr><td>Observability</td><td>Logs, metrics, traces</td><td>ClusterObservabilityPlane</td></tr></tbody></table>
+<pre><code>kubectl get clusterdataplanes</code></pre></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Portal, CLI, API and AI agents</h3>
+<p>People and tools reach the control plane in four ways: a web portal built on Backstage, the occ command-line tool, a REST API, and MCP servers so AI agents can use the platform too.</p>
+<p>They all end up as the same resources, so a team can start in the portal and later script the same thing with occ or GitOps.</p>
+</section>
+<section class="st"><h3><span>Step 9 · Solution</span>Run it on your laptop with k3d</h3>
+<p>The quick start installs everything into one local k3d cluster: prerequisites (Gateway API, cert-manager, External Secrets, kgateway, OpenBao), then the control, data, workflow and observability planes as Helm charts.</p>
+<p>You need Docker with about 8 GB of RAM and 4 CPUs, plus k3d, kubectl and Helm. When it finishes, the console is at openchoreo.localhost:8080.</p>
+<p class="nt warn"><b>Watch out:</b> The one-command install is for learning. For a real setup, install each plane with its Helm chart and your own settings.</p>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/openchoreo/openchoreo/release-v1.3/install/k3d/k3d-install.sh | bash -s -- --version v1.3.4 --with-build --with-observability</code></pre></section>
+<section class="st"><h3><span>Step 10 · Summary</span>Summary: who does what, where</h3>
+<p>Developers describe components in the portal or CLI. The control plane turns that into Kubernetes objects. The workflow plane builds images, data planes run them, and the observability plane shows what happened.</p>
+<p>Next lesson: the templates the platform team writes so that “describe a component” is enough.</p>
+</section>
+<a class="cta" href="../../../#ocplanes-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/runtime/" rel="prev">Previous lesson: Runtime security: Falco, threats and auditing</a><a href="../../../en/lesson/ocgolden/" rel="next">Next lesson: Golden paths: templates the platform team writes</a></nav>
+</main>
+</body>
+</html>

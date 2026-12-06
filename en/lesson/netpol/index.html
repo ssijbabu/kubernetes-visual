@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/netpol/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/netpol/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="NetworkPolicy">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NetworkPolicy">
 <meta name="twitter:description" content="By default every pod talks to every pod. NetworkPolicies are the firewall between them.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/netpol/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Running apps</p>
 <h1>NetworkPolicy</h1>
 <p class="lede">By default every pod talks to every pod. NetworkPolicies are the firewall between them.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>10 steps</span></p>
-<a class="cta" href="../../../?lang=en#netpol-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#netpol-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>See the risk of “everything open”</li><li>Understand how a policy selects pods</li><li>Apply default deny and open only what’s needed</li><li>Use namespaceSelector and ports</li><li>Avoid the AND vs OR mix-up</li><li>Not break DNS with egress</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>With no policy, anyone reaches the database</h3>
 <p>The database is in the dados namespace. The website is in loja. And a forgotten test pod is in teste.</p>
@@ -94,7 +88,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Close everything with default deny, then open exactly what’s needed, in both directions.</p>
 
 <table><thead><tr><th>Field</th><th>What for</th></tr></thead><tbody><tr><td>podSelector</td><td>Which pods the rule protects</td></tr><tr><td>policyTypes</td><td>Ingress, Egress or both</td></tr><tr><td>from / to</td><td>Who may talk</td></tr><tr><td>namespaceSelector</td><td>Filters by namespace</td></tr><tr><td>ports</td><td>Protocol and port</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#netpol-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#netpol-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/network/" rel="prev">Previous lesson: Cluster networking: CNI, Services and CoreDNS</a><a href="../../../en/lesson/escala/" rel="next">Next lesson: Autoscaling</a></nav>
 </main>
 </body>

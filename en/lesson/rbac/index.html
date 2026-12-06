@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rbac/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/rbac/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/rbac/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Security and RBAC">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Security and RBAC">
 <meta name="twitter:description" content="Who can do what in the cluster: users, ServiceAccounts, Roles, ClusterRoles and their bindings.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Security and overview · <a href="../../../licao/rbac/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Security and overview</p>
 <h1>Security and RBAC</h1>
 <p class="lede">Who can do what in the cluster: users, ServiceAccounts, Roles, ClusterRoles and their bindings.</p>
 <p class="chips"><span>13 min</span><span>Intermediate</span><span>12 steps</span></p>
-<a class="cta" href="../../../?lang=en#rbac-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#rbac-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>See why everyone being admin is dangerous</li><li>Understand authentication, authorization and admission</li><li>Create a Role and a RoleBinding</li><li>Know when to use ClusterRole and ClusterRoleBinding</li><li>Give pods permissions with ServiceAccounts</li><li>Protect Secrets</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>At first, everyone is admin</h3>
 <p>The store now has two areas in the cluster, separated by namespaces: “loja” (the website) and “financeiro” (payments). A namespace is like a folder: it groups one team’s resources.</p>
@@ -106,9 +100,9 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <pre><code>kubectl auth can-i get secrets -n financeiro --as ana</code></pre></section>
 <section class="st"><h3><span>Step 12 · Summary</span>Summary: the pieces of RBAC</h3>
 <p>Build permissions from the ground up: the minimum needed, per namespace, reviewed regularly.</p>
-<p class="nt good"><b>Good to know:</b> In the exam: kubectl create role, create rolebinding and auth can-i --as solve most RBAC tasks without hand-writing YAML.</p>
+<p class="nt good"><b>Good to know:</b> Day to day, kubectl create role, create rolebinding and auth can-i --as handle most RBAC changes without hand-writing YAML.</p>
 <table><thead><tr><th>Object</th><th>What it is</th><th>Scope</th></tr></thead><tbody><tr><td>Role</td><td>List of rules</td><td>1 namespace</td></tr><tr><td>ClusterRole</td><td>List of rules</td><td>Whole cluster</td></tr><tr><td>RoleBinding</td><td>Connects rules to who</td><td>1 namespace</td></tr><tr><td>ClusterRoleBinding</td><td>Connects rules to who</td><td>Whole cluster</td></tr><tr><td>ServiceAccount</td><td>Identity for programs</td><td>1 namespace</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#rbac-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#rbac-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/extend/" rel="prev">Previous lesson: Extensions: CRI, CNI, CSI, CRDs and Operators</a><a href="../../../en/lesson/tudo/" rel="next">Next lesson: Putting it all together</a></nav>
 </main>
 </body>

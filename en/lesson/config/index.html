@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/config/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/config/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="ConfigMaps, Secrets and SecurityContext">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ConfigMaps, Secrets and SecurityContext">
 <meta name="twitter:description" content="Taking settings and passwords out of the image, and running containers with as little power as possible.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/config/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Running apps</p>
 <h1>ConfigMaps, Secrets and SecurityContext</h1>
 <p class="lede">Taking settings and passwords out of the image, and running containers with as little power as possible.</p>
 <p class="chips"><span>12 min</span><span>Intermediate</span><span>11 steps</span></p>
-<a class="cta" href="../../../?lang=en#config-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#config-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Separate settings from the image with a ConfigMap</li><li>Choose between environment variable and file</li><li>Keep passwords in Secrets</li><li>Run containers without root</li><li>Block unsafe pods with Pod Security</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Problem</span>Settings stuck inside the image</h3>
 <p>The database address was written straight into the API code: DB_HOST=prod-db. To run the same API in staging, the team has to build another image.</p>
@@ -103,7 +97,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>The image is the same everywhere; what changes comes from ConfigMaps and Secrets, and the container runs with as little power as possible.</p>
 
 <table><thead><tr><th>Resource</th><th>What for</th></tr></thead><tbody><tr><td>ConfigMap</td><td>Ordinary settings</td></tr><tr><td>Secret</td><td>Passwords, tokens, certificates</td></tr><tr><td>securityContext</td><td>User, permissions, disk</td></tr><tr><td>Pod Security</td><td>Rules per namespace</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#config-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#config-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/workloads/" rel="prev">Previous lesson: Workloads: DaemonSet, StatefulSet, Job and more</a><a href="../../../en/lesson/storage/" rel="next">Next lesson: Storage: volumes, PV, PVC and StorageClass</a></nav>
 </main>
 </body>

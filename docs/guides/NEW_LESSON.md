@@ -6,9 +6,8 @@ A lesson is **four pieces**, all keyed by the same id (e.g. `quotas`):
 |---|---|---|
 | Order and module | `data/scenes.js` → `window.LESSON_ORDER` | Where the lesson appears in the course |
 | Scenes | `data/scenes.js` → `quotas:{min,lvl,mod,steps:[…]}` | One diagram per step, language-neutral |
-| Texts | `i18n/pt.js` and `i18n/en.js` → `les.quotas` and `cap.quotas` | Title, steps, captions, exam box |
-| Diagram labels (if new) | `i18n/labels.js` → `TXT.pt.lbl` and `TXT.en.lbl` | Short words used inside diagrams via `tl('key')`; always loaded ([ADR-003](../adr/ADR-003-lazy-language.md)) |
-| Certification mapping (optional) | `data/certs.js` | Which CKA/CKAD/CKS competencies the lesson covers |
+| Texts | `i18n/en.js` → `les.quotas` and `cap.quotas` | Title, steps, captions |
+| Diagram labels (if new) | `i18n/labels.js` → `TXT.en.lbl` | Short words used inside diagrams via `tl('key')`; always loaded ([ADR-003](../adr/ADR-003-lazy-language.md)) |
 
 ## 1. Scenes (`data/scenes.js`)
 
@@ -26,21 +25,18 @@ quotas:{min:10,lvl:'int',mod:2,steps:[
 - `s()` returns the scene: `e` holds the entities, `f` the animated flows `[from, to, speed, kind]` and `l` the static lines `[from, to, 'd']`.
 - See the [animation guide](ANIMATIONS.md) for helpers, positions and states.
 
-## 2. Texts (`i18n/pt.js` **and** `i18n/en.js`)
+## 2. Texts (`i18n/en.js`)
 
 ```js
 quotas:{t:'Title',lede:'One-sentence summary.',ml:['Metric 1','Metric 2','Metric 3','Metric 4'],
  goals:[['What you will learn',stepNumber],…],
- steps:[{n:'Short name',h:'Step title',p:['Paragraph','Paragraph'],key:'…',good:'…',warn:'…',chg:[['+','added'],['-','removed'],['~','changed']],m:['v1','v2','!bad','+good']}, …],
- exam:{t:['Exam tip…'],c:['kubectl …']},   // CKA tab (optional)
- examD:{t:[…],c:[…]},                      // CKAD tab (optional)
- examS:{t:[…],c:[…]}},                     // CKS tab (optional)
+ steps:[{n:'Short name',h:'Step title',p:['Paragraph','Paragraph'],key:'…',good:'…',warn:'…',chg:[['+','added'],['-','removed'],['~','changed']],m:['v1','v2','!bad','+good']}, …]},
 ```
 
 and in `cap`: `quotas:['caption of step 1', …]` (same number of items as steps).
 
 Rules:
-- Same number of steps, paragraphs and metrics in both languages (`make test-i18n` checks this).
+- Same number of captions as steps (`make test-unit` checks this).
 - Simple language: explain as if to someone outside IT, then add the technical name.
 - Every fact checked against official docs for the version in `data/meta.js`.
 
@@ -50,7 +46,7 @@ Add the lesson id to `LESSONS` in `js/term/lessons.js`. The engine derives pods,
 
 ## 4. Static pages
 
-Every lesson also has a text page per language (`licao/<id>/`, `en/lesson/<id>/`) with its own title and Open Graph, and the sitemap lists them ([ADR-005](../adr/ADR-005-lesson-pages.md)). After adding or changing a lesson:
+Every lesson also has a text page (`en/lesson/<id>/`) with its own title and Open Graph, and the sitemap lists them ([ADR-005](../adr/ADR-005-lesson-pages.md)). After adding or changing a lesson:
 
 ```bash
 make pages    # or: node scripts/gen-lesson-pages.mjs

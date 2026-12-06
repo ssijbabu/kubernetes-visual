@@ -18,7 +18,7 @@ test('cards de métricas cabem e a página não rola de lado', async ({ page }) 
 
 test('menu lateral: alça na borda recolhe; coluna de ícones com dicas, submenu por módulo e » para abrir', async ({ page }) => {
   await page.setViewportSize({ width: 1344, height: 800 });
-  const errors = await open(page, 'escala-1', 'pt');
+  const errors = await open(page, 'escala-1');
   const stage = async () => (await page.locator('.stage').boundingBox()).width;
   const before = await stage();
   await expect(page.locator('#rail')).toBeHidden();
@@ -32,7 +32,7 @@ test('menu lateral: alça na borda recolhe; coluna de ícones com dicas, submenu
   const fine = await page.evaluate(() => matchMedia('(hover:hover) and (pointer:fine)').matches);
   await h.hover();
   await expect(h).toHaveCSS('opacity', fine ? '1' : '0.9');
-  await expect(h).toHaveAttribute('aria-label', 'Recolher o menu');
+  await expect(h).toHaveAttribute('aria-label', 'Hide the menu');
   await h.click();
   await expect(page.locator('body')).toHaveClass(/sidecol/);
   await expect(page.locator('#side')).toBeHidden();
@@ -42,7 +42,7 @@ test('menu lateral: alça na borda recolhe; coluna de ícones com dicas, submenu
 
   // dica no mouse em cima; relevo só no hover
   const m3 = page.locator('#rail .rb[data-m="2"]');
-  await expect(m3).toHaveAttribute('data-tip', /^03\. Operação · \d\/8$/);
+  await expect(m3).toHaveAttribute('data-tip', /^03\. Operations · \d\/8$/);
   await expect(m3).toHaveClass(/cur/);
   await page.locator('#railOpen').hover();
   if (fine) {
@@ -67,8 +67,8 @@ test('menu lateral: alça na borda recolhe; coluna de ícones com dicas, submenu
 
   // clicar numa lição navega e mantém o menu recolhido
   await m3.click();
-  await fly.locator('.les', { hasText: 'Quando um node cai' }).click();
-  await expect(page.locator('#title')).toHaveText('Quando um node cai');
+  await fly.locator('.les', { hasText: 'When a node goes down' }).click();
+  await expect(page.locator('#title')).toHaveText('When a node goes down');
   await expect(fly).toBeHidden();
   await expect(page.locator('body')).toHaveClass(/sidecol/);
 
@@ -91,34 +91,18 @@ test('menu lateral: alça na borda recolhe; coluna de ícones com dicas, submenu
 test('em tela estreita não há alça nem coluna de ícones; o ☰ continua abrindo a gaveta', async ({ page }) => {
   await page.setViewportSize({ width: 1100, height: 800 });
   await page.addInitScript(() => { try { localStorage.setItem('k8s-side', '0'); } catch {} });
-  await open(page, 'intro-1', 'pt');
+  await open(page, 'intro-1');
   await expect(page.locator('#sideH')).toBeHidden();
   await expect(page.locator('#rail')).toBeHidden();
   await page.locator('#menu').click();
   await expect(page.locator('#side')).toHaveClass(/open/);
 });
 
-test('caixa “Na prova” no celular e no desktop: abas respondem e nada estoura a largura', async ({ page }) => {
-  const errors = await open(page, 'cluster-1', 'pt');
-  for (const id of ['cluster', 'hardening']) {
-    await page.evaluate(h => { location.hash = h; }, `${id}-1`);
-    const box = page.locator('#exam');
-    await box.scrollIntoViewIfNeeded();
-    await expect(box).toBeVisible();
-    await box.locator('button[data-x="ckad"]').click();
-    await expect(box.locator('button[aria-pressed="true"]')).toHaveText('CKAD');
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  }
-  expect(errors).toEqual([]);
-});
-
-test('simulados no celular e no desktop: nada estoura a largura', async ({ page }) => {
-  const errors = await open(page, 'intro-1', 'pt');
-  await page.goto('/#quiz');
-  await expect(page.locator('.qzc')).toHaveCount(2);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
-  await page.locator('[data-start="kcsa"]').click();
-  await expect(page.locator('.qzo button')).toHaveCount(4);
+test('treinamento interno: topo sem abas nem crédito; menu lateral sem linha de versão/atribuição', async ({ page }) => {
+  const errors = await open(page, 'intro-1');
+  await expect(page.locator('.bar .tabs')).toHaveCount(0);
+  await expect(page.locator('.bar .credit')).toHaveCount(0);
+  await expect(page.locator('#side .refv')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   expect(errors).toEqual([]);
 });

@@ -8,9 +8,6 @@
 <meta name="author" content="André Luiz">
 <link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/">
 <link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="pt-BR" href="https://andrentfs.github.io/kubernetes-visual/licao/workloads/">
-<link rel="alternate" hreflang="en" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/workloads/">
-<link rel="alternate" hreflang="x-default" href="https://andrentfs.github.io/kubernetes-visual/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kubernetes Visual">
 <meta property="og:title" content="Workloads: DaemonSet, StatefulSet, Job and more">
@@ -20,7 +17,6 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Workloads: DaemonSet, StatefulSet, Job and more">
 <meta name="twitter:description" content="Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.">
@@ -43,14 +39,12 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 </head>
 <body>
 <main>
-<p class="bc"><a href="../../../?lang=en">Kubernetes Visual</a> / Running apps · <a href="../../../licao/workloads/" hreflang="pt-BR">Versão em português</a></p>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Running apps</p>
 <h1>Workloads: DaemonSet, StatefulSet, Job and more</h1>
 <p class="lede">Not every app is a Deployment. Agents, databases, tasks that finish, and release strategies.</p>
 <p class="chips"><span>14 min</span><span>Intermediate</span><span>12 steps</span></p>
-<a class="cta" href="../../../?lang=en#workloads-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#workloads-1">▶ Open the interactive lesson</a>
 <p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
-<h2>You will learn</h2>
-<ul><li>Pick the right workload for each case</li><li>Use a DaemonSet for one pod per node</li><li>Understand StatefulSet: fixed name, order and disk</li><li>Run tasks with Job and CronJob</li><li>Use init containers and sidecars</li><li>Do blue/green and canary with Kubernetes basics</li></ul>
 <h2>Step by step</h2>
 <section class="st"><h3><span>Step 1 · Context</span>Deployment: for stateless apps</h3>
 <p>A Deployment is perfect for stateless apps, like the store’s API: the replicas are identical and any of them can be swapped for another.</p>
@@ -105,7 +99,7 @@ nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:
 <p>Choose by the nature of the work, not by habit.</p>
 
 <table><thead><tr><th>Workload</th><th>Use for</th></tr></thead><tbody><tr><td>Deployment</td><td>Stateless apps</td></tr><tr><td>StatefulSet</td><td>Databases and apps with identity</td></tr><tr><td>DaemonSet</td><td>One agent per node</td></tr><tr><td>Job</td><td>A task that finishes</td></tr><tr><td>CronJob</td><td>A scheduled task</td></tr></tbody></table></section>
-<a class="cta" href="../../../?lang=en#workloads-1">▶ Open the interactive lesson</a>
+<a class="cta" href="../../../#workloads-1">▶ Open the interactive lesson</a>
 <nav class="pn"><a href="../../../en/lesson/pods/" rel="prev">Previous lesson: Pods and Deployments</a><a href="../../../en/lesson/config/" rel="next">Next lesson: ConfigMaps, Secrets and SecurityContext</a></nav>
 </main>
 </body>
