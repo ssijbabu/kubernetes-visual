@@ -4,6 +4,9 @@ All notable changes to this project. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+### Added
+- **Lesson “PodDisruptionBudget” (Operations):** voluntary vs involuntary disruptions, minAvailable/maxUnavailable, how drain uses the Eviction API (429 and retry), budgets that block drains forever, unhealthyPodEvictionPolicy and what a PDB does not protect.
+
 ### Changed — internal training site
 - **No certification tracks:** removed the CKA, CKAD and CKS pages, the “On the exam” box, the KCNA/KCSA mock exams and the top tabs. Old links (`#cka`, `#ckad`, `#cks`, `#quiz…`) now open the course. Lesson text that talked about the exams was reworded for day-to-day work; module 06 is now “Advanced security”.
 - **English only:** removed the Portuguese version (texts, `licao/` pages, language menu, PT/EN parity check). Old `?lang=pt` links open the English site.

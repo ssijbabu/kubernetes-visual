@@ -37,6 +37,29 @@ ana:b=>blk('ana',...at(-9,-20),'orange','ana',{s:1.9,h:30,ic:'user',b:b?[b,b==='
 ci:b=>blk('ci',...at(-9,-2),'orange','ci-bot',{s:1.9,h:30,ic:'term',b:b?[b]:null}),
 gates:()=>[blk('g1',...at(-1,-24),'paper',tl('authn'),{s:1.8,h:28,ic:'user',b:[tl('who')]}),blk('g2',...at(5.5,-21),'paper','RBAC',{s:1.8,h:28,ic:'lock',b:[tl('may')]}),blk('g3',...at(12,-18),'paper','admission',{s:1.8,h:28,ic:'shield',b:[tl('rules')]})]};
 return {
+pdb:{min:12,lvl:'int',mod:2,steps:(()=>{
+/* PodDisruptionBudget: how many replicas may be down at once during voluntary disruptions (drain, autoscaler, upgrade). */
+const NS=(o={})=>[0,1,2].map(i=>node(i,{lb:'node-'+(i+1)+(o[i]==='drain'?' · drain':''),c:o[i]==='drain'?'grey':undefined,st:o[i]==='down'?'down':''}));
+const A=(i,k,st,b,t)=>pod('a'+i,k,1,st||'ok','api',{b:b?[b,t||'']:null});
+const R=(st,b,t,k=2)=>pod('ar',k,4,st||'new','api',{b:b?[b,t||'']:null});
+const PDB=(b,t)=>blk('pdb',...at(16.9,-16),'violet','PodDisruptionBudget',{s:2.2,h:30,ic:'shield',b:b?[b,t||'']:null});
+const APIS=()=>blk('apis',...at(9.3,-19),'violet','API server',{s:2.1,h:30,ic:'api'});
+const KD=(b,t)=>blk('kc',...at(-9,-14),'orange','kubectl drain',{s:2.1,h:30,ic:'term',b:b?[b,t||'']:null});
+const ALL=()=>[A(0,0),A(1,1),A(2,2)];
+return[
+{k:'contexto',cmd:'kubectl drain node-1 --ignore-daemonsets',s:()=>({e:[...NS(),...ALL(),KD('node-1, node-2')]})},
+{k:'problema',s:()=>({e:[...NS({0:'drain',1:'drain'}),A(0,0,'dead'),A(1,1,'dead'),A(2,2,'ok','100% load','bad'),users(6)],f:[['u','a2',2,'heavy']]})},
+{k:'conceito',cmd:'kubectl create pdb api-pdb --selector=app=api --min-available=2',s:()=>({e:[...NS(),...ALL(),PDB('minAvailable: 2','ok')],l:[['pdb','a0','d'],['pdb','a1','d'],['pdb','a2','d']]})},
+{k:'conceito',s:()=>({e:[...NS(),...ALL(),PDB('allowed: 1'),APIS(),KD('evict api-0')],f:[['kc','apis',1],['apis','pdb',1,'hc']]})},
+{k:'solucao',s:()=>({e:[...NS({0:'drain'}),A(0,0,'dead'),A(1,1),A(2,2),R('pend','starting'),PDB('allowed: 0','bad')]})},
+{k:'problema',cmd:'kubectl drain node-2 --ignore-daemonsets',s:()=>({e:[...NS({0:'drain'}),A(1,1),A(2,2),R('pend','starting'),PDB('allowed: 0','bad'),APIS(),KD('429 · retrying','bad')],f:[['kc','apis',1,'bad']]})},
+{k:'solucao',s:()=>({e:[...NS({0:'drain',1:'drain'}),A(1,1,'dead'),A(2,2),R('ok','Ready','ok'),pod('ar2',2,3,'new','api'),PDB('allowed: 0')]})},
+{k:'conceito',cmd:'kubectl get pdb api-pdb',s:()=>({e:[...NS(),...ALL(),PDB('maxUnavailable: 1','ok')],l:[['pdb','a0','d'],['pdb','a1','d'],['pdb','a2','d']]})},
+{k:'problema',s:()=>({e:[...NS({0:'drain'}),A(0,0,'ok','only replica'),PDB('minAvailable: 1','bad'),APIS(),KD('429 · forever','bad')],f:[['kc','apis',1,'bad']]})},
+{k:'conceito',s:()=>({e:[...NS({0:'drain'}),A(0,0,'pend','CrashLoop','bad'),A(1,1),A(2,2),PDB('AlwaysAllow','ok'),KD('evict api-0','ok')],f:[['kc','a0',1]]})},
+{k:'tradeoff',s:()=>({e:[...NS({1:'down'}),A(0,0),A(1,1,'dead'),A(2,2),PDB('not consulted')]})},
+{k:'resumo',s:()=>({e:[...NS({0:'drain'}),A(0,0,'dead'),A(1,1),A(2,2),R('new','Ready','ok'),PDB('minAvailable: 2','ok'),KD('one at a time','ok')]})}
+];})()},
 ocgolden:{min:13,lvl:'int',mod:6,steps:(()=>{
 /* Golden paths: platform templates (left slab) → developer's Component (middle) → rendered Kubernetes objects (right). */
 const SL=(o={})=>[node(0,{id:'tpl',lb:'platform templates',c:'violet',st:o.t}),node(1,{id:'prj',lb:'project: shop',st:o.p}),node(2,{id:'k8s',lb:o.k||'data plane · objects',st:o.d})];
@@ -571,4 +594,4 @@ return[
 ]})()}
 
 };};
-window.LESSON_ORDER=['intro','cluster','images','pods','workloads','config','storage','service','network','netpol','escala','sched','alloc','rollout','probes','nodefail','helm','observ','kubeadm','upgrade','trouble','extend','rbac','tudo','hardening','sistema','isolamento','supply','runtime','ocplanes','ocgolden','ocrelease','ocnet'];
+window.LESSON_ORDER=['intro','cluster','images','pods','workloads','config','storage','service','network','netpol','escala','sched','alloc','rollout','probes','pdb','nodefail','helm','observ','kubeadm','upgrade','trouble','extend','rbac','tudo','hardening','sistema','isolamento','supply','runtime','ocplanes','ocgolden','ocrelease','ocnet'];

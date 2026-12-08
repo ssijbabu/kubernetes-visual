@@ -64,7 +64,7 @@ test('todas as lições abrem sem erros', async ({ page }) => {
   {
     const errors = await open(page, 'intro-1');
     const ids = await page.evaluate(() => L.map(l => l.id));
-    expect(ids).toHaveLength(33);
+    expect(ids).toHaveLength(34);
     for (const id of ids) {
       await page.evaluate(h => { location.hash = h; }, `${id}-1`);
       await expect(page.locator('#title')).not.toBeEmpty();

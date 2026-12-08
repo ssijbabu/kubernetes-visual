@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PodDisruptionBudget: keep enough replicas up during maintenance — Kubernetes Visual</title>
+<meta name="description" content="Draining nodes, cluster upgrades and the autoscaler all evict pods on purpose. A PodDisruptionBudget sets how many replicas must stay up while that happens, so maintenance never takes your app down. Lesson from the visual, interactive Kubernetes course.">
+<meta name="author" content="André Luiz">
+<link rel="canonical" href="https://andrentfs.github.io/kubernetes-visual/en/lesson/pdb/">
+<link rel="icon" href="https://andrentfs.github.io/kubernetes-visual/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kubernetes Visual">
+<meta property="og:title" content="PodDisruptionBudget: keep enough replicas up during maintenance">
+<meta property="og:description" content="Draining nodes, cluster upgrades and the autoscaler all evict pods on purpose. A PodDisruptionBudget sets how many replicas must stay up while that happens, so maintenance never takes your app down.">
+<meta property="og:url" content="https://andrentfs.github.io/kubernetes-visual/en/lesson/pdb/">
+<meta property="og:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PodDisruptionBudget: keep enough replicas up during maintenance">
+<meta name="twitter:description" content="Draining nodes, cluster upgrades and the autoscaler all evict pods on purpose. A PodDisruptionBudget sets how many replicas must stay up while that happens, so maintenance never takes your app down.">
+<meta name="twitter:image" content="https://andrentfs.github.io/kubernetes-visual/assets/og-image.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"PodDisruptionBudget: keep enough replicas up during maintenance","description":"Draining nodes, cluster upgrades and the autoscaler all evict pods on purpose. A PodDisruptionBudget sets how many replicas must stay up while that happens, so maintenance never takes your app down.","url":"https://andrentfs.github.io/kubernetes-visual/en/lesson/pdb/","inLanguage":"en","isAccessibleForFree":true,"timeRequired":"PT12M","educationalLevel":"Intermediate","learningResourceType":"Lesson","isPartOf":{"@type":"Course","name":"Kubernetes Visual","url":"https://andrentfs.github.io/kubernetes-visual/"}}</script>
+<style>
+body{margin:0;background:#f6f7f9;color:#101828;font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+a{color:#326ce5}.bc{font-size:.85rem;color:#5b6577}.bc a{color:inherit}
+h1{font-size:1.9rem;line-height:1.2;letter-spacing:-.02em;font-weight:650;margin:.4rem 0}.lede{color:#475467}
+.chips span{display:inline-block;border:1px solid #e4e7ec;border-radius:6px;padding:.05rem .55rem;margin:0 .3rem .3rem 0;font-size:.8rem;background:#fff;color:#5b6577}
+.cta{display:inline-block;margin:1rem 0;padding:.65rem 1.1rem;background:#326ce5;color:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.08);text-decoration:none;font-weight:600}.cta:hover{background:#2557c4}
+.st{background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:.4rem 1rem;margin:.8rem 0;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.st h3{font-weight:600}.st h3 span{display:block;font-size:.75rem;color:#5b6577;font-weight:400}
+.nt{border-left:3px solid #1f9d55;padding-left:.7rem}.nt.warn{border-color:#c0362c}.nt.key{border-color:#5b3fb8}
+pre{background:#0d1117;color:#e6edf3;padding:.6rem .8rem;border-radius:8px;overflow:auto;white-space:pre-wrap;font:.85rem/1.55 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #e4e7ec;padding:.3rem .5rem;text-align:left}
+nav.pn{display:flex;flex-direction:column;gap:.4rem;margin-top:2rem}small{color:#5b6577}
+</style>
+</head>
+<body>
+<main>
+<p class="bc"><a href="../../../">Kubernetes Visual</a> / Operations</p>
+<h1>PodDisruptionBudget: keep enough replicas up during maintenance</h1>
+<p class="lede">Draining nodes, cluster upgrades and the autoscaler all evict pods on purpose. A PodDisruptionBudget sets how many replicas must stay up while that happens, so maintenance never takes your app down.</p>
+<p class="chips"><span>12 min</span><span>Intermediate</span><span>12 steps</span></p>
+<a class="cta" href="../../../#pdb-1">▶ Open the interactive lesson</a>
+<p><small>This is the text version. The interactive lesson has the animated diagram for each step.</small></p>
+<h2>Step by step</h2>
+<section class="st"><h3><span>Step 1 · Context</span>Planned work moves pods around</h3>
+<p>The api runs 3 replicas, one per node. Tonight the platform team patches the nodes: each one is drained, rebooted and put back.</p>
+<p>kubectl drain cordons the node and evicts its pods so their controllers recreate them elsewhere. The cluster autoscaler and node upgrades do the same.</p>
+<p class="nt key"><b>Key idea:</b> These are voluntary disruptions: someone (or something) chose to remove the pod. A crashed node is involuntary.</p>
+<pre><code>kubectl drain node-1 --ignore-daemonsets</code></pre></section>
+<section class="st"><h3><span>Step 2 · Problem</span>Without a budget: two nodes, two replicas gone</h3>
+<p>To finish faster, two nodes are drained at the same time. Two of the three api pods are evicted together and the replacements take time to start.</p>
+<p>For a while, one pod carries all the traffic. It slows down, requests time out, and users see errors during “routine maintenance”.</p>
+<p class="nt warn"><b>Watch out:</b> Nothing in a Deployment stops this: its maxUnavailable only applies to its own rolling updates, not to evictions.</p></section>
+<section class="st"><h3><span>Step 3 · Concept</span>PodDisruptionBudget: “at least 2 must stay up”</h3>
+<p>A PodDisruptionBudget (policy/v1) selects pods by label and says how many may be disrupted at once. Set one of two fields, not both:</p>
+<p>minAvailable: pods that must stay available (here 2), or maxUnavailable: pods that may be down at once (here 1). Both accept a number or a percentage.</p>
+<p class="nt key"><b>Key idea:</b> The PDB doesn’t move pods. It answers one question: “may I evict this pod right now?”</p>
+<pre><code>kubectl create pdb api-pdb --selector=app=api --min-available=2</code></pre></section>
+<section class="st"><h3><span>Step 4 · Concept</span>How drain asks for permission</h3>
+<p>kubectl drain doesn’t delete pods directly. For each pod it calls the Eviction API, and the API server checks every PDB that selects the pod.</p>
+<p>If evicting would leave fewer healthy pods than the budget allows, the API server refuses with 429 Too Many Requests, and drain waits and retries.</p>
+</section>
+<section class="st"><h3><span>Step 5 · Solution</span>Draining node-1: allowed</h3>
+<p>With 3 healthy pods and minAvailable 2, one disruption is allowed. api-0 is evicted and the Deployment starts a replacement on node-3.</p>
+<p>Until the replacement is Ready, only 2 pods are healthy, so the budget allows 0 more disruptions.</p>
+</section>
+<section class="st"><h3><span>Step 6 · Problem</span>Draining node-2: wait for the replacement</h3>
+<p>The operator starts draining node-2 right away. The eviction of api-1 gets 429: the budget is already used up.</p>
+<p>kubectl drain keeps retrying (use --timeout to put a limit on it). Nothing breaks; the drain is just paused.</p>
+<p class="nt good"><b>Good to know:</b> This is the PDB working: the slow part is waiting for a new pod to be Ready, not a person watching dashboards.</p>
+<pre><code>kubectl drain node-2 --ignore-daemonsets</code></pre></section>
+<section class="st"><h3><span>Step 7 · Solution</span>Replacement Ready: the drain continues</h3>
+<p>As soon as the new pod passes its readiness probe, 3 pods are healthy again and one disruption is allowed. The eviction of api-1 goes through and drain finishes.</p>
+<p>The app never had fewer than 2 healthy replicas during the whole maintenance.</p>
+<p class="nt warn"><b>Watch out:</b> Readiness matters: without a readiness probe a pod counts as healthy as soon as it starts, before it can really serve.</p></section>
+<section class="st"><h3><span>Step 8 · Concept</span>Choosing the field and reading the status</h3>
+<p>kubectl get pdb shows the budget and ALLOWED DISRUPTIONS. The status also has currentHealthy, desiredHealthy and expectedPods.</p>
+<p class="nt good"><b>Good to know:</b> maxUnavailable keeps working when the HPA scales the Deployment: 1 of 3 or 1 of 30.</p>
+<table><thead><tr><th>Setting</th><th>With 3 replicas</th><th>Good for</th></tr></thead><tbody><tr><td>minAvailable: 2</td><td>1 may be evicted</td><td>Fixed-size quorum apps (etcd, ZooKeeper)</td></tr><tr><td>maxUnavailable: 1</td><td>1 may be evicted, at any size</td><td>Deployments that scale up and down</td></tr><tr><td>minAvailable: 50%</td><td>2 must stay (rounded up)</td><td>Large, changing replica counts</td></tr><tr><td>maxUnavailable: 0</td><td>Nothing may be evicted</td><td>Avoid: blocks every drain</td></tr></tbody></table>
+<pre><code>kubectl get pdb api-pdb</code></pre></section>
+<section class="st"><h3><span>Step 9 · Problem</span>A budget that can never be met</h3>
+<p>A single-replica app with minAvailable: 1 (or any PDB with maxUnavailable: 0) allows zero disruptions, always. Draining its node waits forever.</p>
+<p>This is a classic reason a cluster upgrade stalls at “draining node”.</p>
+<p class="nt warn"><b>Watch out:</b> Before maintenance, run kubectl get pdb -A and look for ALLOWED DISRUPTIONS 0. Fix the app (more replicas) or the budget, don’t force-delete pods.</p></section>
+<section class="st"><h3><span>Step 10 · Concept</span>Pods that are already broken</h3>
+<p>If a pod is crash-looping it isn’t Ready, so the app may already be under its budget. By default (unhealthyPodEvictionPolicy: IfHealthyBudget), such a pod can only be evicted when the app still meets its budget.</p>
+<p>Set unhealthyPodEvictionPolicy: AlwaysAllow to let drains evict pods that are Running but not Ready. A broken pod then never blocks maintenance.</p>
+</section>
+<section class="st"><h3><span>Step 11 · Trade-off</span>Trade-off: what a PDB doesn’t cover</h3>
+<p>A PDB only guards evictions. It can’t stop a node crash, a kernel panic or a zone outage; for those you need enough replicas spread across nodes and zones (anti-affinity, topology spread).</p>
+<p>It also doesn’t stop kubectl delete pod, deleting the Deployment, or a Deployment’s own rolling update.</p>
+<p class="nt warn"><b>Watch out:</b> Two PDBs selecting the same pod make its eviction fail. Keep one budget per app.</p></section>
+<section class="st"><h3><span>Step 12 · Summary</span>Summary: maintenance without outages</h3>
+<p>Give every important app at least 2 replicas and a PDB, usually maxUnavailable: 1. Drains, upgrades and the autoscaler then move pods one at a time, waiting for replacements to be Ready.</p>
+<p>Check for budgets that allow 0 disruptions before maintenance, and use AlwaysAllow so broken pods don’t block it.</p>
+</section>
+<a class="cta" href="../../../#pdb-1">▶ Open the interactive lesson</a>
+<nav class="pn"><a href="../../../en/lesson/probes/" rel="prev">Previous lesson: Health checks: readiness, liveness and startup</a><a href="../../../en/lesson/nodefail/" rel="next">Next lesson: When a node goes down</a></nav>
+</main>
+</body>
+</html>

@@ -8,7 +8,7 @@ This is an internal training adaptation of [Kubernetes Visual](https://github.co
 
 ## What's inside
 
-- **33 lessons, 353 steps** in 7 modules: fundamentals, running apps, operations, cluster administration, security, advanced security, platform engineering (OpenChoreo). Content targets **Kubernetes v1.37** ([`data/meta.js`](data/meta.js)).
+- **34 lessons, 365 steps** in 7 modules: fundamentals, running apps, operations, cluster administration, security, advanced security, platform engineering (OpenChoreo). Content targets **Kubernetes v1.37** ([`data/meta.js`](data/meta.js)).
 - **Animated diagrams:** controllers creating pods, packets flowing through Services, nodes failing, probes, rollouts…
 - **Simulated terminal** in 10 lessons: `kubectl get/describe/logs/exec/scale/rollout…`, outputs derived from the diagram of each step. It's a deterministic simulation, not a real cluster.
 - **Node failure simulator:** take nodes down, go back in time, change the timings ([ADR-004](docs/adr/ADR-004-simulation-engine.md)).
